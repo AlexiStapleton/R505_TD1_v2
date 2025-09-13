@@ -8,7 +8,7 @@ public class Brand
 {
     [Key]
     [Column("id_brand")]
-    public int Id { get; set; }
+    public int IdBrand { get; set; }
     
     [Column("name_brand")]
     public string NameBrand { get; set; } =  null!;

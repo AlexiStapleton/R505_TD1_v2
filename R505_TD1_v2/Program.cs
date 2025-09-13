@@ -1,4 +1,10 @@
+using Microsoft.EntityFrameworkCore;
+using R505_TD1_v2.Models.EntityFramework;
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddDbContext<ProductsdbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("ProduitDb")));
 
 // Add services to the container.
 

@@ -8,11 +8,11 @@ public class TypeProduct
 {
     [Key]
     [Column("id_type_product")]
-    public int TypeProductId { get; set; }
+    public int IdTypeProduct { get; set; }
     
     [Column("name_type_product")]
     public string NameTypeProduct { get; set; } = null!;
     
     [InverseProperty(nameof(Product.TypeProductNavigation))]
-    public virtual ICollection<TypeProduct> Products { get; set; } = null!;
+    public virtual ICollection<Product> Products { get; set; } = null!;
 }
