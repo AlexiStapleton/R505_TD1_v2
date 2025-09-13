@@ -2,6 +2,8 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "R505_TD1_v2", "R505_TD1_v2\R505_TD1_v2.csproj", "{29805894-11DC-434A-8AAB-DCE69F7E58BF}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "R505_TD1_v2.Tests", "R505_TD1_v2.Tests\R505_TD1_v2.Tests.csproj", "{EE129262-46DF-4C4B-A9CC-0479442BA727}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -12,5 +14,9 @@ Global
 		{29805894-11DC-434A-8AAB-DCE69F7E58BF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{29805894-11DC-434A-8AAB-DCE69F7E58BF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{29805894-11DC-434A-8AAB-DCE69F7E58BF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EE129262-46DF-4C4B-A9CC-0479442BA727}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EE129262-46DF-4C4B-A9CC-0479442BA727}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EE129262-46DF-4C4B-A9CC-0479442BA727}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EE129262-46DF-4C4B-A9CC-0479442BA727}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
