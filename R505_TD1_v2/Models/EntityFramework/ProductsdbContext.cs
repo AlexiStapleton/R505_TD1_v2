@@ -1,6 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
+using R505_TD1_v2.Models;
 
 namespace R505_TD1_v2.Models.EntityFramework;
 
@@ -55,4 +56,6 @@ public partial class ProductsdbContext : DbContext
     }
 
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
+
+public DbSet<R505_TD1_v2.Models.Brand> Brand { get; set; } = default!;
 }
