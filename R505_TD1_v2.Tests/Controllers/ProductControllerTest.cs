@@ -29,7 +29,7 @@ public class ProductControllerTest
     public void Init()
     {
         var builder = new DbContextOptionsBuilder<ProductsdbContext>()
-            .UseNpgsql("Server=localhost;Port=5432;Database=produit_db;Username=postgres;Password=postgres");
+            .UseNpgsql("Server=localhost;Port=5432;Database=produitdb;Username=postgres;Password=postgres");
         _context = new ProductsdbContext(builder.Options);
         
         CleanupDatabase();

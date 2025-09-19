@@ -14457,33 +14457,41 @@
     ]
   },
   "packageFolders": {
-    "/home/alexis/.nuget/packages/": {}
+    "C:\\Users\\stapleta\\.nuget\\packages\\": {},
+    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/home/alexis/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/R505_TD1_v2.Tests.csproj",
+      "projectUniqueName": "C:\\Users\\stapleta\\RiderProjects\\R505_TD1_v2\\R505_TD1_v2.Tests\\R505_TD1_v2.Tests.csproj",
       "projectName": "R505_TD1_v2.Tests",
-      "projectPath": "/home/alexis/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/R505_TD1_v2.Tests.csproj",
-      "packagesPath": "/home/alexis/.nuget/packages/",
-      "outputPath": "/home/alexis/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/obj/",
+      "projectPath": "C:\\Users\\stapleta\\RiderProjects\\R505_TD1_v2\\R505_TD1_v2.Tests\\R505_TD1_v2.Tests.csproj",
+      "packagesPath": "C:\\Users\\stapleta\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\stapleta\\RiderProjects\\R505_TD1_v2\\R505_TD1_v2.Tests\\obj\\",
       "projectStyle": "PackageReference",
       "crossTargeting": true,
+      "fallbackFolders": [
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+      ],
       "configFilePaths": [
-        "/home/alexis/.nuget/NuGet/NuGet.Config"
+        "C:\\Users\\stapleta\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
         "net8.0"
       ],
       "sources": {
+        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "/home/alexis/RiderProjects/R505_TD1_v2/R505_TD1_v2/R505_TD1_v2.csproj": {
-              "projectPath": "/home/alexis/RiderProjects/R505_TD1_v2/R505_TD1_v2/R505_TD1_v2.csproj"
+            "C:\\Users\\stapleta\\RiderProjects\\R505_TD1_v2\\R505_TD1_v2\\R505_TD1_v2.csproj": {
+              "projectPath": "C:\\Users\\stapleta\\RiderProjects\\R505_TD1_v2\\R505_TD1_v2\\R505_TD1_v2.csproj"
             }
           }
         }
@@ -14497,7 +14505,8 @@
         "enableAudit": "true",
         "auditLevel": "low",
         "auditMode": "direct"
-      }
+      },
+      "SdkAnalysisLevel": "9.0.300"
     },
     "frameworks": {
       "net8.0": {
@@ -14536,7 +14545,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/8.0.414/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.301/PortableRuntimeIdentifierGraph.json"
       }
     }
   }
