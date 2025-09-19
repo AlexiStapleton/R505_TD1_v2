@@ -1,5 +1,12 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using JetBrains.Annotations;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NuGet.ContentModel;
 using R505_TD1_v2.Controllers;
 using R505_TD1_v2.Models;
 using R505_TD1_v2.Models.EntityFramework;
@@ -9,23 +16,251 @@ namespace R505_TD1_v2.Tests.Controllers;
 
 [TestClass]
 [TestSubject(typeof(ProductController))]
+[TestCategory("integration")]
 public class ProductControllerTest
 {
     private ProductsdbContext _context;
-    private ProductController _controller;
-    private IDataRepository<Product> _repository;
+    private ProductController _productController;
+    
+    private Product _defaultProduct1;
+    private Product _defaultProduct2;
 
     [TestInitialize]
     public void Init()
     {
-        _context = new ProductsdbContext();
-        _repository = new ProductManager(_context);
-        _controller = new ProductController(_repository);
+        var builder = new DbContextOptionsBuilder<ProductsdbContext>()
+            .UseNpgsql("Server=localhost;Port=5432;Database=produit_db;Username=postgres;Password=postgres");
+        _context = new ProductsdbContext(builder.Options);
+        
+        CleanupDatabase();
+
+        InitializeDefaultProducts();
+        
+        var manager = new ProductManager(_context);
+        _productController = new ProductController(manager);
+    }
+    
+    private void InitializeDefaultProducts()
+    {
+        _defaultProduct1 = new Product()
+        {
+            NameProduct = "Chaise par défaut",
+            DescriptionProduct = "Une chaise de test",
+            NamePhoto = "chaise-test.jpg",
+            UriPhoto = "https://example.com/chaise-test.jpg"
+        };
+
+        _defaultProduct2 = new Product()
+        {
+            NameProduct = "Table par défaut",
+            DescriptionProduct = "Une table de test",
+            NamePhoto = "table-test.jpg",
+            UriPhoto = "https://example.com/table-test.jpg"
+        };
     }
     
     [TestMethod]
-    public void METHOD()
+    public void ShouldGetProductById()
     {
+        //given
+        _context.Products.Add(_defaultProduct1);
+        _context.SaveChanges();
         
+        //When
+        ActionResult<Product> action = _productController.GetById(_defaultProduct1.IdProduct).GetAwaiter().GetResult();
+        
+        //Then
+        Assert.IsNotNull(action);
+        Assert.IsInstanceOfType(action.Value, typeof(Product));
+        
+        Product returnProduct = action.Value;
+        Assert.AreEqual(_defaultProduct1.NameProduct, returnProduct.NameProduct);
+    }
+
+    [TestMethod]
+    public void GetProductShouldReturnNotFound()
+    {
+        //Given
+        int noneId = 0;
+        
+        //When
+        ActionResult<Product> action = _productController.GetById(noneId).GetAwaiter().GetResult();
+        
+        //Then
+        Assert.IsNull(action.Value, "Le produit est null");
+        Assert.IsInstanceOfType(action.Result, typeof(NotFoundResult), "Action was not found");
+       
+    }
+
+    [TestMethod]
+    public void shouldGetAllProducts()
+    {
+        //Given
+        _context.Products.AddRange(new[] {_defaultProduct1, _defaultProduct2});
+        _context.SaveChanges();
+        
+        //When
+        var products = _productController.GetAll().GetAwaiter().GetResult();
+        
+        //Then
+        Assert.IsNotNull(products);
+        Assert.IsInstanceOfType(products.Value, typeof(IEnumerable<Product>));
+
+        var productList = (products.Value as IEnumerable<Product>)?.ToList();
+        Assert.IsTrue(productList?.Count >= 2, "There should be 2 products");
+    }
+
+    [TestMethod]
+    public void shouldGetProductByName()
+    {
+        //Given
+        _context.Products.Add(_defaultProduct1);
+        _context.SaveChanges();
+        
+        //When
+        ActionResult<Product> action = _productController.GetByName(_defaultProduct1.NameProduct).GetAwaiter().GetResult();
+        
+        //Then
+        Assert.IsNotNull(action);
+        Assert.IsInstanceOfType(action.Value, typeof(Product));
+        Product returnProduct = action.Value;
+        Assert.AreEqual(_defaultProduct1.NameProduct, returnProduct.NameProduct);
+    }
+
+    [TestMethod]
+    public void shouldNotGetProductByName()
+    {
+        //Given
+        string noneName = "";
+        
+        //When
+        ActionResult<Product> action = _productController.GetByName(noneName).GetAwaiter().GetResult();
+        
+        //Then
+        Assert.IsNull(action.Value);
+        Assert.IsInstanceOfType(action.Result, typeof(NotFoundResult), "Action was not found");
+    }
+
+    [TestMethod]
+    public void shouldAddProduct()
+    {
+        //Given
+        Product productToAdd = _defaultProduct1; 
+        //When
+        ActionResult<Product> action = _productController.AddProduct(productToAdd).GetAwaiter().GetResult();
+        
+        //Then
+        Product productInDb = _context.Products.Find(_defaultProduct1.IdProduct);
+        
+        Assert.IsNotNull(productInDb);
+        Assert.IsNotNull(action);
+        Assert.IsInstanceOfType(action.Result, typeof(CreatedAtActionResult));
+    }
+
+    [TestMethod]
+    public void shouldUpdateProduct()
+    {
+        //Given
+        _context.Products.Add(_defaultProduct1);
+        _context.SaveChanges();
+        
+        _defaultProduct2.NameProduct = "newName";
+        _defaultProduct2.DescriptionProduct = "newDescription";
+        
+        //When
+        IActionResult action = _productController.PutProduct(_defaultProduct1.IdProduct, _defaultProduct1).GetAwaiter().GetResult();
+        
+        //Then
+        Assert.IsNotNull(action);
+        Assert.IsInstanceOfType(action, typeof(NoContentResult), "Action was not ok");
+        
+        Product editedProduct = _context.Products.Find(_defaultProduct1.IdProduct);
+        Assert.IsNotNull(editedProduct);
+        Assert.AreEqual(_defaultProduct1.NameProduct, editedProduct.NameProduct);
+        Assert.AreEqual(_defaultProduct1.DescriptionProduct, editedProduct.DescriptionProduct);
+    }
+
+    [TestMethod]
+    public void shouldNotUpdateProductBecauseNoId()
+    {
+        //Given
+        _context.Products.Add(_defaultProduct1);
+        _context.SaveChanges();
+        
+        _defaultProduct2.NameProduct = "newName";
+        _defaultProduct2.DescriptionProduct = "newDescription";
+        
+        //When
+        IActionResult action = _productController.PutProduct(0 , _defaultProduct1).GetAwaiter().GetResult();
+        
+        //Then
+        Assert.IsNotNull(action);
+        Assert.IsInstanceOfType(action, typeof(BadRequestResult), "Bad request");
+    }
+
+    [TestMethod]
+    public void shouldNotUpdateProductBecauseNoProduct()
+    {
+        // Given : Un produit qui n'existe pas en base
+        int nonExistentId = 0;
+        
+        // When : tentative de modification d'un produit qui n'existe pas
+        IActionResult action = _productController.PutProduct(nonExistentId, _defaultProduct1).GetAwaiter().GetResult();
+        
+        // Then
+        Assert.IsNotNull(action);
+        Assert.IsInstanceOfType(action, typeof(NotFoundResult));
+        
+    }
+
+    [TestMethod]
+    public void shouldDeleteProduct()
+    {
+        _context.Products.Add(_defaultProduct1);
+        _context.SaveChanges();
+        
+        IActionResult  action = _productController.DeleteProduct(_defaultProduct1.IdProduct).GetAwaiter().GetResult();
+        
+        Assert.IsNotNull(action);
+        Assert.IsInstanceOfType(action, typeof(NoContentResult));
+        Assert.IsNull(_context.Products.Find(_defaultProduct1.IdProduct));
+    }
+
+    [TestMethod]
+    public void shouldNotDeleteProductBecauseNoId()
+    {
+        // Given : 
+        int nonExistentId = 99999;
+        
+        // When : Suppression depuis l'API d'un produit qui n'existe pas
+        IActionResult action = _productController.DeleteProduct(nonExistentId).GetAwaiter().GetResult();
+        
+        // Then : Test sur le type de action.result (NotFound)
+        Assert.IsNotNull(action);
+        Assert.IsInstanceOfType(action, typeof(NotFoundResult));
+    }
+    
+    [TestCleanup]
+    public void Cleanup()
+    {
+        CleanupDatabase();
+        _context?.Dispose();
+    }
+
+    private void CleanupDatabase()
+    {
+        if (_context != null)
+        {
+            try
+            {
+                var allProducts = _context.Products.ToList();
+                _context.Products.RemoveRange(allProducts);
+                _context.SaveChanges();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Erreur lors du nettoyage : {ex.Message}");
+            }
+        }
     }
 }

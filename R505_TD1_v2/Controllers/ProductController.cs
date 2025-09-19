@@ -31,7 +31,7 @@ namespace R505_TD1_v2.Controllers
         /// <response code="204">N'a pas trouvé la liste</response>
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
-        public async Task<ActionResult<IEnumerable<Product>>> GetProducts()
+        public async Task<ActionResult<IEnumerable<Product>>> GetAll()
         {
             return await _productManager.GetAllAsync();
         }
@@ -47,7 +47,7 @@ namespace R505_TD1_v2.Controllers
         [HttpGet("{id}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<ActionResult<Product>> GetProduct(int id)
+        public async Task<ActionResult<Product>> GetById(int id)
         {
             var product = await _productManager.GetByIdAsync(id);
 
@@ -57,6 +57,30 @@ namespace R505_TD1_v2.Controllers
             }
 
             return product;
+        }
+        
+        // GET: api/Produits/id/{id}
+        /// <summary>
+        /// Retrieves a specific product by its name.
+        /// </summary>
+        /// <param name="name">The name of the product to retrieve.</param>
+        /// <returns>An HTTP response containing the product corresponding to the name.</returns>
+        /// <response code="200">The product was found and is returned.</response>
+        /// <response code="404">No product was found with the specified name.</response>
+        /// <response code="500">An internal server error occurred.</response>
+        [HttpGet("name/{name}")]
+        [ProducesResponseType(typeof(Product),StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public async Task<ActionResult<Product>> GetByName(string name)
+        {
+            var produit = await _productManager.GetByStringAsync(name);
+            if (produit.Value == null)
+            {
+                return NotFound();
+            }
+
+            return produit;
         }
 
         // PUT: api/Product/5
@@ -73,7 +97,7 @@ namespace R505_TD1_v2.Controllers
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> Update(int id, Product product)
+        public async Task<IActionResult> PutProduct(int id, Product product)
         {
             if (id != product.IdProduct)
             {
@@ -103,7 +127,7 @@ namespace R505_TD1_v2.Controllers
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<ActionResult<Product>> Create(Product product)
+        public async Task<ActionResult<Product>> AddProduct(Product product)
         {
             if (!ModelState.IsValid)
             {

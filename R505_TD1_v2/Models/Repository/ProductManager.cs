@@ -1,37 +1,42 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using R505_TD1_v2.Models.EntityFramework;
 
 namespace R505_TD1_v2.Models.Repository;
 
 public class ProductManager(ProductsdbContext context) : IDataRepository<Product>
 {
-    public Task<ActionResult<IEnumerable<Product>>> GetAllAsync()
+    public async Task<ActionResult<IEnumerable<Product>>> GetAllAsync()
     {
-        throw new NotImplementedException();
+        return await context.Products.ToListAsync();
     }
 
-    public Task<ActionResult<Product?>> GetByIdAsync(int id)
+    public async Task<ActionResult<Product?>> GetByIdAsync(int id)
     {
-        throw new NotImplementedException();
+        return await context.Products.FirstOrDefaultAsync(e => e.IdProduct == id);
     }
 
-    public Task<ActionResult<Product?>> GetByStringAsync(string str)
+    public async Task<ActionResult<Product?>> GetByStringAsync(string name)
     {
-        throw new NotImplementedException();
+        return  await context.Products.FirstOrDefaultAsync(e => e.NameProduct == name);
     }
 
-    public Task AddAsync(Product entity)
+    public async Task AddAsync(Product entity)
     {
-        throw new NotImplementedException();
+        await context.Products.AddAsync(entity);
+        await  context.SaveChangesAsync();
     }
 
-    public Task UpdateAsync(Product entityToUpdate, Product entity)
+    public async Task UpdateAsync(Product entityToUpdate, Product entity)
     {
-        throw new NotImplementedException();
+        context.Products.Attach(entityToUpdate);
+        context.Entry(entityToUpdate).CurrentValues.SetValues(entity);
+        await context.SaveChangesAsync();
     }
 
-    public Task DeleteAsync(Product entity)
+    public async Task DeleteAsync(Product entity)
     {
-        throw new NotImplementedException();
+        context.Products.Remove(entity);
+        await context.SaveChangesAsync();
     }
 }
