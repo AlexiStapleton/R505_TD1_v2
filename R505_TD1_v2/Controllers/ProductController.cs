@@ -2,9 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using AutoMapper;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using R505_TD1_v2.DTO;
 using R505_TD1_v2.Models;
 using R505_TD1_v2.Models.EntityFramework;
 using R505_TD1_v2.Models.Repository;
@@ -15,10 +17,12 @@ namespace R505_TD1_v2.Controllers
     [ApiController]
     public class ProductController : ControllerBase
     {
+        private readonly IMapper _mapper;
         private readonly IDataRepository<Product> _productManager;
 
-        public ProductController(IDataRepository<Product> manager)
+        public ProductController(IMapper mapper, IDataRepository<Product> manager)
         {
+            _mapper = mapper;
             _productManager = manager;
         }
 
@@ -30,10 +34,12 @@ namespace R505_TD1_v2.Controllers
         /// <response code="200">Renvoie toute la liste des produits</response>
         /// <response code="204">N'a pas trouvé la liste</response>
         [HttpGet]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
-        public async Task<ActionResult<IEnumerable<Product>>> GetAll()
+        public async Task<ActionResult<IEnumerable<ProductDTO?>>> GetAll()
         {
-            return await _productManager.GetAllAsync();
+            IEnumerable<ProductDTO> result =  _mapper.Map<IEnumerable<ProductDTO>>(await _productManager.GetAllAsync());
+            return new ActionResult<IEnumerable<ProductDTO>>(result);
         }
 
         // GET: api/Product/5
@@ -47,16 +53,10 @@ namespace R505_TD1_v2.Controllers
         [HttpGet("{id}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<ActionResult<Product>> GetById(int id)
+        public async Task<ActionResult<ProductDetailDTO>> GetById(int id)
         {
-            var product = await _productManager.GetByIdAsync(id);
-
-            if (product.Value == null)
-            {
-                return NotFound();
-            }
-
-            return product;
+            var result = await  _productManager.GetByIdAsync(id);
+            return result.Value == null ? NotFound() :  _mapper.Map<ProductDetailDTO>(result.Value);
         }
         
         // GET: api/Produits/id/{id}
@@ -69,18 +69,13 @@ namespace R505_TD1_v2.Controllers
         /// <response code="404">No product was found with the specified name.</response>
         /// <response code="500">An internal server error occurred.</response>
         [HttpGet("name/{name}")]
-        [ProducesResponseType(typeof(Product),StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ProductDetailDTO),StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public async Task<ActionResult<Product>> GetByName(string name)
+        public async Task<ActionResult<ProductDetailDTO>> GetByName(string name)
         {
-            var produit = await _productManager.GetByStringAsync(name);
-            if (produit.Value == null)
-            {
-                return NotFound();
-            }
-
-            return produit;
+            var result = await _productManager.GetByStringAsync(name);
+            return result.Value == null ?  NotFound() : _mapper.Map<ProductDetailDTO>(result);
         }
 
         // PUT: api/Product/5
@@ -97,9 +92,9 @@ namespace R505_TD1_v2.Controllers
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> PutProduct(int id, Product product)
+        public async Task<IActionResult> PutProduct(int id, ProductDTO productDto)
         {
-            if (id != product.IdProduct)
+            if (id != productDto.Id)
             {
                 return BadRequest();
             }
@@ -111,7 +106,7 @@ namespace R505_TD1_v2.Controllers
                 return NotFound();
             }
             
-            await _productManager.UpdateAsync(prodToUpdate.Value, product);
+            await _productManager.UpdateAsync(prodToUpdate.Value, _mapper.Map<Product>(productDto));
             return NoContent();
         }
 
@@ -127,15 +122,15 @@ namespace R505_TD1_v2.Controllers
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<ActionResult<Product>> AddProduct(Product product)
+        public async Task<ActionResult<Product>> AddProduct(ProductDTO productDto)
         {
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
             }
-            
+            Product product = _mapper.Map<Product>(productDto);
             _productManager.AddAsync(product);
-            return CreatedAtAction("GetProduct", new { id = product.IdProduct }, product);
+            return CreatedAtAction("GetProduct", new { id = productDto.Id }, product);
         }
 
         // DELETE: api/Product/5
