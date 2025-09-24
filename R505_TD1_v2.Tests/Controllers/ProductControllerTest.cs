@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using AutoMapper;
 using JetBrains.Annotations;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -8,6 +9,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using NuGet.ContentModel;
 using R505_TD1_v2.Controllers;
+using R505_TD1_v2.DTO;
+using R505_TD1_v2.Mapper;
 using R505_TD1_v2.Models;
 using R505_TD1_v2.Models.EntityFramework;
 using R505_TD1_v2.Models.Repository;
@@ -21,6 +24,7 @@ public class ProductControllerTest
 {
     private ProductsdbContext _context;
     private ProductController _productController;
+    private IMapper _mapper;
     
     private Product _defaultProduct1;
     private Product _defaultProduct2;
@@ -31,13 +35,21 @@ public class ProductControllerTest
         var builder = new DbContextOptionsBuilder<ProductsdbContext>()
             .UseNpgsql("Server=localhost;Port=5432;Database=produitdb;Username=postgres;Password=postgres");
         _context = new ProductsdbContext(builder.Options);
+
+        var config = new MapperConfiguration(cfg =>
+        {
+            cfg.AddProfile<MapperProfile>();
+        });
+        
+        _mapper = config.CreateMapper();
         
         CleanupDatabase();
 
         InitializeDefaultProducts();
         
         var manager = new ProductManager(_context);
-        _productController = new ProductController(manager);
+        _productController = new ProductController(_mapper, manager);
+        
     }
     
     private void InitializeDefaultProducts()
@@ -67,14 +79,13 @@ public class ProductControllerTest
         _context.SaveChanges();
         
         //When
-        ActionResult<Product> action = _productController.GetById(_defaultProduct1.IdProduct).GetAwaiter().GetResult();
+        ActionResult<ProductDetailDTO> action = _productController.GetById(_defaultProduct1.IdProduct).GetAwaiter().GetResult();
         
         //Then
         Assert.IsNotNull(action);
-        Assert.IsInstanceOfType(action.Value, typeof(Product));
+        Assert.IsInstanceOfType(action.Value, typeof(ProductDetailDTO));
         
-        Product returnProduct = action.Value;
-        Assert.AreEqual(_defaultProduct1.NameProduct, returnProduct.NameProduct);
+        Assert.AreEqual(_defaultProduct1.NameProduct, action.Value.NameProduct);
     }
 
     [TestMethod]
@@ -84,7 +95,7 @@ public class ProductControllerTest
         int noneId = 0;
         
         //When
-        ActionResult<Product> action = _productController.GetById(noneId).GetAwaiter().GetResult();
+        ActionResult<ProductDetailDTO> action = _productController.GetById(noneId).GetAwaiter().GetResult();
         
         //Then
         Assert.IsNull(action.Value, "Le produit est null");
@@ -100,13 +111,13 @@ public class ProductControllerTest
         _context.SaveChanges();
         
         //When
-        var products = _productController.GetAll().GetAwaiter().GetResult();
+        ActionResult<IEnumerable<ProductDTO>> products = _productController.GetAll().GetAwaiter().GetResult();
         
         //Then
         Assert.IsNotNull(products);
-        Assert.IsInstanceOfType(products.Value, typeof(IEnumerable<Product>));
+        Assert.IsInstanceOfType(products.Value, typeof(IEnumerable<ProductDTO>));
 
-        var productList = (products.Value as IEnumerable<Product>)?.ToList();
+        var productList = (products.Value as IEnumerable<ProductDTO>)?.ToList();
         Assert.IsTrue(productList?.Count >= 2, "There should be 2 products");
     }
 
@@ -118,13 +129,12 @@ public class ProductControllerTest
         _context.SaveChanges();
         
         //When
-        ActionResult<Product> action = _productController.GetByName(_defaultProduct1.NameProduct).GetAwaiter().GetResult();
+        ActionResult<ProductDetailDTO> action = _productController.GetByName(_defaultProduct1.NameProduct).GetAwaiter().GetResult();
         
         //Then
         Assert.IsNotNull(action);
-        Assert.IsInstanceOfType(action.Value, typeof(Product));
-        Product returnProduct = action.Value;
-        Assert.AreEqual(_defaultProduct1.NameProduct, returnProduct.NameProduct);
+        Assert.IsInstanceOfType(action.Value, typeof(ProductDetailDTO));
+        Assert.AreEqual(_defaultProduct1.NameProduct, action.Value.NameProduct);
     }
 
     [TestMethod]
@@ -134,7 +144,7 @@ public class ProductControllerTest
         string noneName = "";
         
         //When
-        ActionResult<Product> action = _productController.GetByName(noneName).GetAwaiter().GetResult();
+        ActionResult<ProductDetailDTO> action = _productController.GetByName(noneName).GetAwaiter().GetResult();
         
         //Then
         Assert.IsNull(action.Value);
@@ -145,12 +155,12 @@ public class ProductControllerTest
     public void shouldAddProduct()
     {
         //Given
-        Product productToAdd = _defaultProduct1; 
+        ProductDTO productToAdd = _mapper.Map<ProductDTO>(_defaultProduct1); 
         //When
         ActionResult<Product> action = _productController.AddProduct(productToAdd).GetAwaiter().GetResult();
         
         //Then
-        Product productInDb = _context.Products.Find(_defaultProduct1.IdProduct);
+        Product productInDb = _context.Products.Find(productToAdd.IdProduct);
         
         Assert.IsNotNull(productInDb);
         Assert.IsNotNull(action);
@@ -163,12 +173,13 @@ public class ProductControllerTest
         //Given
         _context.Products.Add(_defaultProduct1);
         _context.SaveChanges();
-        
-        _defaultProduct2.NameProduct = "newName";
-        _defaultProduct2.DescriptionProduct = "newDescription";
+        ProductDTO productToUpdate = _mapper.Map<ProductDTO>(_defaultProduct1);
+        productToUpdate.NameProduct = "newName";
+        productToUpdate.TypeProductNavigation = "newType";
+        productToUpdate.BrandNavigation = "newBrand";
         
         //When
-        IActionResult action = _productController.PutProduct(_defaultProduct1.IdProduct, _defaultProduct1).GetAwaiter().GetResult();
+        IActionResult action = _productController.PutProduct(_defaultProduct1.IdProduct, productToUpdate).GetAwaiter().GetResult();
         
         //Then
         Assert.IsNotNull(action);
@@ -176,8 +187,7 @@ public class ProductControllerTest
         
         Product editedProduct = _context.Products.Find(_defaultProduct1.IdProduct);
         Assert.IsNotNull(editedProduct);
-        Assert.AreEqual(_defaultProduct1.NameProduct, editedProduct.NameProduct);
-        Assert.AreEqual(_defaultProduct1.DescriptionProduct, editedProduct.DescriptionProduct);
+        Assert.AreEqual(productToUpdate.NameProduct, editedProduct.NameProduct);
     }
 
     [TestMethod]
@@ -186,12 +196,12 @@ public class ProductControllerTest
         //Given
         _context.Products.Add(_defaultProduct1);
         _context.SaveChanges();
-        
-        _defaultProduct2.NameProduct = "newName";
-        _defaultProduct2.DescriptionProduct = "newDescription";
+        ProductDTO productToUpdate = _mapper.Map<ProductDTO>(_defaultProduct1);
+        productToUpdate.NameProduct = "newName";
+        productToUpdate.BrandNavigation = "newBrand";
         
         //When
-        IActionResult action = _productController.PutProduct(0 , _defaultProduct1).GetAwaiter().GetResult();
+        IActionResult action = _productController.PutProduct(0 , productToUpdate).GetAwaiter().GetResult();
         
         //Then
         Assert.IsNotNull(action);
@@ -203,9 +213,9 @@ public class ProductControllerTest
     {
         // Given : Un produit qui n'existe pas en base
         int nonExistentId = 0;
-        
+        ProductDTO productToUpdate = _mapper.Map<ProductDTO>(_defaultProduct1);
         // When : tentative de modification d'un produit qui n'existe pas
-        IActionResult action = _productController.PutProduct(nonExistentId, _defaultProduct1).GetAwaiter().GetResult();
+        IActionResult action = _productController.PutProduct(nonExistentId, productToUpdate).GetAwaiter().GetResult();
         
         // Then
         Assert.IsNotNull(action);

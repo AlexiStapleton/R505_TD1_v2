@@ -94,7 +94,7 @@ namespace R505_TD1_v2.Controllers
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<IActionResult> PutProduct(int id, ProductDTO productDto)
         {
-            if (id != productDto.Id)
+            if (id != productDto.IdProduct)
             {
                 return BadRequest();
             }
@@ -130,7 +130,7 @@ namespace R505_TD1_v2.Controllers
             }
             Product product = _mapper.Map<Product>(productDto);
             _productManager.AddAsync(product);
-            return CreatedAtAction("GetProduct", new { id = productDto.Id }, product);
+            return CreatedAtAction("GetProduct", new { id = productDto.IdProduct }, product);
         }
 
         // DELETE: api/Product/5
