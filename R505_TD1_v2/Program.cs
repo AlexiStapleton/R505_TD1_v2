@@ -1,4 +1,5 @@
 using AutoMapper;
+using Microsoft.Build.Framework;
 using Microsoft.EntityFrameworkCore;
 using R505_TD1_v2.Models.EntityFramework;
 
@@ -8,11 +9,22 @@ builder.Services.AddDbContext<ProductsdbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("ProduitDb")));
 
 // Add services to the container.
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowBlazor",
+        policy =>
+        {
+            policy.WithOrigins("https://localhost:5293") // ton Blazor
+                .AllowAnyHeader()
+                .AllowAnyMethod();
+        });
+});
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+builder.Services.AddDbContext<ProductsdbContext>();
 builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 
 var app = builder.Build();
@@ -24,6 +36,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+app.UseCors("allowBlazor");
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
