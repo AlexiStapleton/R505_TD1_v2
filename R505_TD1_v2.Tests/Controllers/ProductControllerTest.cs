@@ -47,7 +47,7 @@ public class ProductControllerTest
 
         InitializeDefaultProducts();
         
-        var manager = new ProductManager(_context);
+        var manager = new GlobalManager<Product>(_context);
         _productController = new ProductController(_mapper, manager);
         
     }
@@ -56,7 +56,7 @@ public class ProductControllerTest
     {
         _defaultProduct1 = new Product()
         {
-            NameProduct = "Chaise par défaut",
+            Name = "Chaise par défaut",
             DescriptionProduct = "Une chaise de test",
             NamePhoto = "chaise-test.jpg",
             UriPhoto = "https://example.com/chaise-test.jpg"
@@ -64,7 +64,7 @@ public class ProductControllerTest
 
         _defaultProduct2 = new Product()
         {
-            NameProduct = "Table par défaut",
+            Name = "Table par défaut",
             DescriptionProduct = "Une table de test",
             NamePhoto = "table-test.jpg",
             UriPhoto = "https://example.com/table-test.jpg"
@@ -85,7 +85,7 @@ public class ProductControllerTest
         Assert.IsNotNull(action);
         Assert.IsInstanceOfType(action.Value, typeof(ProductDetailDTO));
         
-        Assert.AreEqual(_defaultProduct1.NameProduct, action.Value.NameProduct);
+        Assert.AreEqual(_defaultProduct1.Name, action.Value.Name);
     }
 
     [TestMethod]
@@ -129,12 +129,12 @@ public class ProductControllerTest
         _context.SaveChanges();
         
         //When
-        ActionResult<ProductDetailDTO> action = _productController.GetByName(_defaultProduct1.NameProduct).GetAwaiter().GetResult();
+        ActionResult<ProductDetailDTO> action = _productController.GetByName(_defaultProduct1.Name).GetAwaiter().GetResult();
         
         //Then
         Assert.IsNotNull(action);
         Assert.IsInstanceOfType(action.Value, typeof(ProductDetailDTO));
-        Assert.AreEqual(_defaultProduct1.NameProduct, action.Value.NameProduct);
+        Assert.AreEqual(_defaultProduct1.Name, action.Value.Name);
     }
 
     [TestMethod]
@@ -174,7 +174,7 @@ public class ProductControllerTest
         _context.Products.Add(_defaultProduct1);
         _context.SaveChanges();
         ProductDTO productToUpdate = _mapper.Map<ProductDTO>(_defaultProduct1);
-        productToUpdate.NameProduct = "newName";
+        productToUpdate.Name = "newName";
         productToUpdate.TypeProductNavigation = "newType";
         productToUpdate.BrandNavigation = "newBrand";
         
@@ -187,7 +187,7 @@ public class ProductControllerTest
         
         Product editedProduct = _context.Products.Find(_defaultProduct1.IdProduct);
         Assert.IsNotNull(editedProduct);
-        Assert.AreEqual(productToUpdate.NameProduct, editedProduct.NameProduct);
+        Assert.AreEqual(productToUpdate.Name, editedProduct.Name);
     }
 
     [TestMethod]
@@ -197,7 +197,7 @@ public class ProductControllerTest
         _context.Products.Add(_defaultProduct1);
         _context.SaveChanges();
         ProductDTO productToUpdate = _mapper.Map<ProductDTO>(_defaultProduct1);
-        productToUpdate.NameProduct = "newName";
+        productToUpdate.Name = "newName";
         productToUpdate.BrandNavigation = "newBrand";
         
         //When

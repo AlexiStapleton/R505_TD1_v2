@@ -1,9 +1,11 @@
-﻿namespace R505_TD1_v2.DTO;
+﻿using R505_TD1_v2.Models.Repository;
 
-public class ProductDetailDTO
+namespace R505_TD1_v2.DTO;
+
+public class ProductDetailDTO : IHasName
 {
     public int IdProduct { get; set; }
-    public string? NameProduct { get; set; }
+    public string? Name { get; set; }
     public string? TypeProductNavigation { get; set; }
     public string? BrandNavigation { get; set; }
     public string? DescriptionProduct { get; set; }

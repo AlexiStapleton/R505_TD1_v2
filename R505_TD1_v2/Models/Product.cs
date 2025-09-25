@@ -1,17 +1,18 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using R505_TD1_v2.Models.Repository;
 
 namespace R505_TD1_v2.Models;
 
 [Table("products")]
-public class Product
+public class Product : IHasName
 {
     [Key]
     [Column("id_product")]
     public int IdProduct { get; set; }
 
     [Column("name_product")] 
-    public string NameProduct { get; set; } = null!;
+    public string Name { get; set; } = null!;
     
     [Column("description_product")]
     public string DescriptionProduct { get; set; } = null!;
