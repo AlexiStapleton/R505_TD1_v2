@@ -15,5 +15,5 @@ public class TypeProduct  : IHasName
     public string Name { get; set; } = null!;
     
     [InverseProperty(nameof(Product.TypeProductNavigation))]
-    public virtual ICollection<Product> Products { get; set; } = null!;
+    public virtual ICollection<Product>? Products { get; set; }
 }

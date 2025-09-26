@@ -4,10 +4,8 @@ using System.Linq;
 using AutoMapper;
 using JetBrains.Annotations;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using NuGet.ContentModel;
 using R505_TD1_v2.Controllers;
 using R505_TD1_v2.DTO;
 using R505_TD1_v2.Mapper;
@@ -104,25 +102,25 @@ public class ProductControllerTest
     }
 
     [TestMethod]
-    public void shouldGetAllProducts()
+    public void ShouldGetAllProducts()
     {
         //Given
         _context.Products.AddRange(new[] {_defaultProduct1, _defaultProduct2});
         _context.SaveChanges();
         
         //When
-        ActionResult<IEnumerable<ProductDTO>> products = _productController.GetAll().GetAwaiter().GetResult();
+        ActionResult<IEnumerable<ProductDto>> products = _productController.GetAll().GetAwaiter().GetResult();
         
         //Then
         Assert.IsNotNull(products);
-        Assert.IsInstanceOfType(products.Value, typeof(IEnumerable<ProductDTO>));
+        Assert.IsInstanceOfType(products.Value, typeof(IEnumerable<ProductDto>));
 
-        var productList = (products.Value as IEnumerable<ProductDTO>)?.ToList();
-        Assert.IsTrue(productList?.Count >= 2, "There should be 2 products");
+        IEnumerable<ProductDto> productList = products.Value.ToList();
+        Assert.IsTrue(productList.Count() >= 2, "There should be 2 products");
     }
 
     [TestMethod]
-    public void shouldGetProductByName()
+    public void ShouldGetProductByName()
     {
         //Given
         _context.Products.Add(_defaultProduct1);
@@ -138,7 +136,7 @@ public class ProductControllerTest
     }
 
     [TestMethod]
-    public void shouldNotGetProductByName()
+    public void ShouldNotGetProductByName()
     {
         //Given
         string noneName = "";
@@ -152,10 +150,10 @@ public class ProductControllerTest
     }
 
     [TestMethod]
-    public void shouldAddProduct()
+    public void ShouldAddProduct()
     {
         //Given
-        ProductDTO productToAdd = _mapper.Map<ProductDTO>(_defaultProduct1); 
+        ProductDto productToAdd = _mapper.Map<ProductDto>(_defaultProduct1); 
         //When
         ActionResult<Product> action = _productController.AddProduct(productToAdd).GetAwaiter().GetResult();
         
@@ -168,15 +166,15 @@ public class ProductControllerTest
     }
 
     [TestMethod]
-    public void shouldUpdateProduct()
+    public void ShouldUpdateProduct()
     {
         //Given
         _context.Products.Add(_defaultProduct1);
         _context.SaveChanges();
-        ProductDTO productToUpdate = _mapper.Map<ProductDTO>(_defaultProduct1);
+        ProductDto productToUpdate = _mapper.Map<ProductDto>(_defaultProduct1);
         productToUpdate.Name = "newName";
-        productToUpdate.TypeProductNavigation = "newType";
-        productToUpdate.BrandNavigation = "newBrand";
+        productToUpdate.TypeProduct = "newType";
+        productToUpdate.Brand = "newBrand";
         
         //When
         IActionResult action = _productController.PutProduct(_defaultProduct1.IdProduct, productToUpdate).GetAwaiter().GetResult();
@@ -191,14 +189,14 @@ public class ProductControllerTest
     }
 
     [TestMethod]
-    public void shouldNotUpdateProductBecauseNoId()
+    public void ShouldNotUpdateProductBecauseNoId()
     {
         //Given
         _context.Products.Add(_defaultProduct1);
         _context.SaveChanges();
-        ProductDTO productToUpdate = _mapper.Map<ProductDTO>(_defaultProduct1);
+        ProductDto productToUpdate = _mapper.Map<ProductDto>(_defaultProduct1);
         productToUpdate.Name = "newName";
-        productToUpdate.BrandNavigation = "newBrand";
+        productToUpdate.Brand = "newBrand";
         
         //When
         IActionResult action = _productController.PutProduct(0 , productToUpdate).GetAwaiter().GetResult();
@@ -209,11 +207,11 @@ public class ProductControllerTest
     }
 
     [TestMethod]
-    public void shouldNotUpdateProductBecauseNoProduct()
+    public void ShouldNotUpdateProductBecauseNoProduct()
     {
         // Given : Un produit qui n'existe pas en base
         int nonExistentId = 0;
-        ProductDTO productToUpdate = _mapper.Map<ProductDTO>(_defaultProduct1);
+        ProductDto productToUpdate = _mapper.Map<ProductDto>(_defaultProduct1);
         // When : tentative de modification d'un produit qui n'existe pas
         IActionResult action = _productController.PutProduct(nonExistentId, productToUpdate).GetAwaiter().GetResult();
         
@@ -224,7 +222,7 @@ public class ProductControllerTest
     }
 
     [TestMethod]
-    public void shouldDeleteProduct()
+    public void ShouldDeleteProduct()
     {
         _context.Products.Add(_defaultProduct1);
         _context.SaveChanges();
@@ -237,7 +235,7 @@ public class ProductControllerTest
     }
 
     [TestMethod]
-    public void shouldNotDeleteProductBecauseNoId()
+    public void ShouldNotDeleteProductBecauseNoId()
     {
         // Given : 
         int nonExistentId = 99999;

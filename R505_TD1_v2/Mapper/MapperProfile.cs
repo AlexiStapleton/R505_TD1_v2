@@ -9,7 +9,7 @@ public class MapperProfile : Profile
     public MapperProfile()
     {
         //Source => Destination
-        CreateMap<Product, ProductDTO>().ReverseMap();
+        CreateMap<Product, ProductDto>().ReverseMap();
         CreateMap<Product, ProductDetailDTO>().ReverseMap();
     }
     

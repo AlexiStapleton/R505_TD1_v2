@@ -5,24 +5,15 @@
 	<s:Boolean x:Key="/Default/Environment/UnitTesting/CreateUnitTestDialog/ShowAdvancedOptions/@EntryValue">True</s:Boolean>
 	<s:String x:Key="/Default/Environment/UnitTesting/CreateUnitTestDialog/TestProjectMapping/=29805894_002D11DC_002D434A_002D8AAB_002DDCE69F7E58BF/@EntryIndexedValue">R505_TD1_v2.Tests</s:String>
 	<s:String x:Key="/Default/Environment/UnitTesting/CreateUnitTestDialog/TestTemplateMapping/=MSTest/@EntryIndexedValue">d6790ab7-33c2-4425-b2c9-51480cd1a852</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=105007f5_002D5961_002D4feb_002Dae52_002Dc84818c4a13b/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="shouldGetAllProducts" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
-  &lt;TestAncestor&gt;
-    &lt;TestId&gt;MSTest::EE129262-46DF-4C4B-A9CC-0479442BA727::net8.0::R505_TD1_v2.Tests.Controllers.ProductControllerTest.shouldGetAllProducts&lt;/TestId&gt;
-    &lt;TestId&gt;MSTest::EE129262-46DF-4C4B-A9CC-0479442BA727::net8.0::R505_TD1_v2.Tests.Controllers.ProductControllerTest.shouldGetProductByName&lt;/TestId&gt;
-    &lt;TestId&gt;MSTest::EE129262-46DF-4C4B-A9CC-0479442BA727::net8.0::R505_TD1_v2.Tests.Controllers.ProductControllerTest.shouldAddProduct&lt;/TestId&gt;
-  &lt;/TestAncestor&gt;
-&lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=2280257a_002D79e3_002D4139_002Dbbac_002Dd9c3d5958ab8/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="GetProductShouldReturnNotFound" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
-  &lt;TestAncestor&gt;
-    &lt;TestId&gt;MSTest::EE129262-46DF-4C4B-A9CC-0479442BA727::net8.0::R505_TD1_v2.Tests.Controllers.ProductControllerTest&lt;/TestId&gt;
-  &lt;/TestAncestor&gt;
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=15646d36_002D4aee_002D4b73_002Db7d6_002Dd55c48a44751/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="ProductControllerTest" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;TestAncestor&gt;&#xD;
+    &lt;TestId&gt;MSTest::EE129262-46DF-4C4B-A9CC-0479442BA727::net8.0::R505_TD1_v2.Tests.Controllers.ProductControllerTest&lt;/TestId&gt;&#xD;
+  &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
 	
 	
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=94d042f6_002Dba6b_002D4202_002D8c2b_002D8b52db21bc6d/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="shouldGetProductById" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
-  &lt;TestAncestor&gt;
-    &lt;TestId&gt;MSTest::EE129262-46DF-4C4B-A9CC-0479442BA727::net8.0::R505_TD1_v2.Tests.Controllers.ProductControllerTest&lt;/TestId&gt;
-  &lt;/TestAncestor&gt;
-&lt;/SessionState&gt;</s:String>
+	
+	
+	
 	
 	</wpf:ResourceDictionary>

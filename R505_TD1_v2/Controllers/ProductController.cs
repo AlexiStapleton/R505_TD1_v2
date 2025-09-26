@@ -36,10 +36,10 @@ namespace R505_TD1_v2.Controllers
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
-        public async Task<ActionResult<IEnumerable<ProductDTO?>>> GetAll()
+        public async Task<ActionResult<IEnumerable<ProductDto>>> GetAll()
         {
-            IEnumerable<ProductDTO> result =  _mapper.Map<IEnumerable<ProductDTO>>(await _productManager.GetAllAsync());
-            return new ActionResult<IEnumerable<ProductDTO>>(result);
+            IEnumerable<ProductDto> result =  _mapper.Map<IEnumerable<ProductDto>>(await _productManager.GetAllAsync());
+            return new ActionResult<IEnumerable<ProductDto>>(result);
         }
 
         // GET: api/Product/5
@@ -92,7 +92,7 @@ namespace R505_TD1_v2.Controllers
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> PutProduct(int id, ProductDTO productDto)
+        public async Task<IActionResult> PutProduct(int id, ProductDto productDto)
         {
             if (id != productDto.IdProduct)
             {
@@ -122,7 +122,7 @@ namespace R505_TD1_v2.Controllers
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<ActionResult<Product>> AddProduct(ProductDTO productDto)
+        public async Task<ActionResult<Product>> AddProduct(ProductDto productDto)
         {
             if (!ModelState.IsValid)
             {
@@ -130,7 +130,7 @@ namespace R505_TD1_v2.Controllers
             }
             Product product = _mapper.Map<Product>(productDto);
             _productManager.AddAsync(product);
-            return CreatedAtAction("GetProduct", new { id = productDto.IdProduct }, product);
+            return CreatedAtAction("GetById", new { id = product.IdProduct }, product);
         }
 
         // DELETE: api/Product/5

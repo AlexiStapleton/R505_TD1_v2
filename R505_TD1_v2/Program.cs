@@ -1,7 +1,9 @@
-using AutoMapper;
-using Microsoft.Build.Framework;
+
 using Microsoft.EntityFrameworkCore;
+using R505_TD1_v2.Mapper;
+using R505_TD1_v2.Models;
 using R505_TD1_v2.Models.EntityFramework;
+using R505_TD1_v2.Models.Repository;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -25,6 +27,9 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<ProductsdbContext>();
+builder.Services.AddScoped<IDataRepository<Product>, GlobalManager<Product>>();
+builder.Services.AddScoped<IDataRepository<Brand>, GlobalManager<Brand>>();
+builder.Services.AddScoped<IDataRepository<TypeProduct>, GlobalManager<TypeProduct>>();
 builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 
 var app = builder.Build();
