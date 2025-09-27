@@ -11,6 +11,13 @@ public class MapperProfile : Profile
         //Source => Destination
         CreateMap<Product, ProductDto>().ReverseMap();
         CreateMap<Product, ProductDetailDTO>().ReverseMap();
+        CreateMap<Brand, BrandDTO>().ReverseMap();
+        CreateMap<Brand, BrandDetailDTO>()
+            .ForMember(dest => 
+                dest.ProductCount, opt => 
+                opt.MapFrom(src => 
+                    src.Products!.Count)).
+            ReverseMap();
     }
     
 }

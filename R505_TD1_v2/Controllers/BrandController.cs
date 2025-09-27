@@ -91,14 +91,14 @@ public class BrandController : Controller
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public async Task<IActionResult> PutProduct(int id, Brand brand)
+    public async Task<IActionResult> PutBrand(int id, Brand brand)
     {
         if (id != brand.IdBrand)
         {
             return BadRequest();
         }
 
-        ActionResult<Brand?> brandToUpdate = await _brandManager.GetByIdAsync(id);
+        ActionResult<Brand> brandToUpdate = await _brandManager.GetByIdAsync(id);
 
         if (brandToUpdate.Value == null)
         {
@@ -121,14 +121,14 @@ public class BrandController : Controller
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public async Task<ActionResult<Brand>> AddProduct(Brand brand)
+    public async Task<ActionResult<Brand>> AddBrand(Brand brand)
     {
         if (!ModelState.IsValid)
         {
             return BadRequest(ModelState);
         }
-        _brandManager.AddAsync(brand);
-        return CreatedAtAction("GetBrand", new { id = brand.IdBrand }, brand);
+        await _brandManager.AddAsync(brand);
+        return CreatedAtAction("GetById", new { id = brand.IdBrand }, brand);
     }
 
     // DELETE: api/Product/5
