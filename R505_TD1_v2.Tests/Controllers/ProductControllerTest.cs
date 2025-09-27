@@ -45,7 +45,7 @@ public class ProductControllerTest
 
         InitializeDefaultProducts();
         
-        var manager = new GlobalManager<Product>(_context);
+        var manager = new CRUDManager<Product>(_context);
         _productController = new ProductController(_mapper, manager);
         
     }
@@ -156,9 +156,10 @@ public class ProductControllerTest
         ProductDto productToAdd = _mapper.Map<ProductDto>(_defaultProduct1); 
         //When
         ActionResult<Product> action = _productController.AddProduct(productToAdd).GetAwaiter().GetResult();
-        
+        var createdResult = action.Result as CreatedAtActionResult;
+        var product = createdResult.Value as Product;
         //Then
-        Product productInDb = _context.Products.Find(productToAdd.IdProduct);
+        Product productInDb = _context.Products.Find(product.IdProduct);
         
         Assert.IsNotNull(productInDb);
         Assert.IsNotNull(action);

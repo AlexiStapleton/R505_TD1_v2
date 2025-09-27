@@ -4,19 +4,19 @@ using R505_TD1_v2.Models.EntityFramework;
 
 namespace R505_TD1_v2.Models.Repository;
 
-public class GlobalManager<TEntity> : IDataRepository<TEntity> where TEntity : class, IHasName
+public class CRUDManager<TEntity> : IDataRepository<TEntity> where TEntity : class, IHasName
 {
     private readonly ProductsdbContext _context;
     private readonly DbSet<TEntity> _dbSet;
     
-    public GlobalManager(ProductsdbContext context)
+    public CRUDManager(ProductsdbContext context)
     {
         _context = context;
         _dbSet = context.Set<TEntity>();
     }
-    public async Task<ActionResult<IEnumerable<TEntity>>> GetAllAsync()
+    public async Task<IEnumerable<TEntity>> GetAllAsync()
     {
-        return  await _dbSet.ToListAsync();
+        return await _dbSet.ToListAsync();
     }
 
     public async Task<ActionResult<TEntity?>> GetByIdAsync(int id)

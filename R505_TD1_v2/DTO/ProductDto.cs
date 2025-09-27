@@ -7,6 +7,8 @@ public class ProductDto : IHasName
     public int IdProduct { get; set; }
     public string? Name { get; set; }
     public string? DescriptionProduct { get; set; }
+    public string? NamePhoto { get; set; }
+    public string? UriPhoto { get; set; }
     public string? TypeProduct { get; set; }
     public string? Brand { get; set; }
 }

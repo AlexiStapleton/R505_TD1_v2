@@ -75,7 +75,12 @@ namespace R505_TD1_v2.Controllers
         public async Task<ActionResult<ProductDetailDTO>> GetByName(string name)
         {
             var result = await _productManager.GetByStringAsync(name);
-            return result.Value == null ?  NotFound() : _mapper.Map<ProductDetailDTO>(result);
+
+            if (result.Value == null)
+            {
+                return NotFound();
+            }
+            return _mapper.Map<ProductDetailDTO>(result.Value);
         }
 
         // PUT: api/Product/5
@@ -129,7 +134,7 @@ namespace R505_TD1_v2.Controllers
                 return BadRequest(ModelState);
             }
             Product product = _mapper.Map<Product>(productDto);
-            _productManager.AddAsync(product);
+            await _productManager.AddAsync(product);
             return CreatedAtAction("GetById", new { id = product.IdProduct }, product);
         }
 

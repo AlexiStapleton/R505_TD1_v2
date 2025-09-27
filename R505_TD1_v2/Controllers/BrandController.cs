@@ -29,8 +29,8 @@ public class BrandController : Controller
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<ActionResult<IEnumerable<Brand?>>> GetAll()
     {
-        ActionResult<IEnumerable<Brand>> actionResult = await _brandManager.GetAllAsync();
-        return  actionResult;
+        IEnumerable<Brand> actionResult = await _brandManager.GetAllAsync();
+        return new ActionResult<IEnumerable<Brand>>(actionResult);
     }
 
     // GET: api/Product/5

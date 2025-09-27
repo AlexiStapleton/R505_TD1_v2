@@ -16,4 +16,22 @@ public class Brand : IHasName
     
     [InverseProperty(nameof(Product.BrandNavigation))]
     public virtual ICollection<Product>? Products { get; set; }
+
+    protected bool Equals(Brand other)
+    {
+        return Name == other.Name;
+    }
+
+    public override bool Equals(object? obj)
+    {
+        if (obj is null) return false;
+        if (ReferenceEquals(this, obj)) return true;
+        if (obj.GetType() != GetType()) return false;
+        return Equals((Brand)obj);
+    }
+
+    public override int GetHashCode()
+    {
+        return Name.GetHashCode();
+    }
 }

@@ -30,7 +30,7 @@ namespace R505_TD1_v2.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("IdBrand"));
 
-                    b.Property<string>("NameBrand")
+                    b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("name_brand");
@@ -70,15 +70,15 @@ namespace R505_TD1_v2.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("min_stock");
 
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("name_product");
+
                     b.Property<string>("NamePhoto")
                         .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("name_photo");
-
-                    b.Property<string>("NameProduct")
-                        .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("name_product");
 
                     b.Property<int>("ReelStock")
                         .HasColumnType("integer")
@@ -107,7 +107,7 @@ namespace R505_TD1_v2.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("IdTypeProduct"));
 
-                    b.Property<string>("NameTypeProduct")
+                    b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("name_type_product");

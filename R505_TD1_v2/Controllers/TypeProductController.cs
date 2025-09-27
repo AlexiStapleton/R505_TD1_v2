@@ -25,9 +25,9 @@ public class TypeProductController : Controller
     [HttpGet]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
-    public async Task<ActionResult<IEnumerable<TypeProduct?>>> GetAll()
+    public async Task<IEnumerable<TypeProduct?>> GetAll()
     {
-        ActionResult<IEnumerable<TypeProduct>> actionResult = await _typeProductManager.GetAllAsync();
+        IEnumerable<TypeProduct> actionResult = await _typeProductManager.GetAllAsync();
         return  actionResult;
     }
 

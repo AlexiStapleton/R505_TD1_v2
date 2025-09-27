@@ -8,6 +8,8 @@ namespace R505_TD1_v2.Models.EntityFramework;
 public partial class ProductsdbContext : DbContext
 {
     public DbSet<Product> Products { get; set; }
+    public DbSet<Brand> Brands { get; set; }
+    public DbSet<TypeProduct> TypeProducts { get; set; }
     public ProductsdbContext()
     {
     }
@@ -24,6 +26,9 @@ public partial class ProductsdbContext : DbContext
         {
             e.HasKey(p => p.IdProduct);
             
+            e.Property(p => p.IdProduct)
+                .ValueGeneratedOnAdd();
+            
             e.HasOne(p => p.BrandNavigation)
                 .WithMany(m => m.Products)
                 .OnDelete(DeleteBehavior.ClientSetNull)
@@ -37,6 +42,9 @@ public partial class ProductsdbContext : DbContext
         modelBuilder.Entity<TypeProduct>(e =>
         {
             e.HasKey(p => p.IdTypeProduct);
+            
+            e.Property(p => p.IdTypeProduct)
+                .ValueGeneratedOnAdd();
 
             e.HasMany(p => p.Products)
                 .WithOne(m => m.TypeProductNavigation)
@@ -46,6 +54,9 @@ public partial class ProductsdbContext : DbContext
         modelBuilder.Entity<Brand>(e =>
         {
             e.HasKey(p => p.IdBrand);
+            
+            e.Property(p => p.IdBrand)
+                .ValueGeneratedOnAdd();
 
             e.HasMany(p => p.Products)
                 .WithOne(m => m.BrandNavigation)
