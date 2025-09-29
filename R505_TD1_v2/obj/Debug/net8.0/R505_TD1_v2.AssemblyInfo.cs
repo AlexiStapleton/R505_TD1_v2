@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("R505_TD1_v2")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ab7f0f038403339b30b6f600169a8acdabd6be65")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b87e45b4c32c7d1bb20ba1a9128f73f1cff9daf1")]
 [assembly: System.Reflection.AssemblyProductAttribute("R505_TD1_v2")]
 [assembly: System.Reflection.AssemblyTitleAttribute("R505_TD1_v2")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

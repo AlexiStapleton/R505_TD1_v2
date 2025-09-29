@@ -23,10 +23,10 @@ public class MapperProfile : Profile
                     src.Products!.Count));
         CreateMap<TypeProduct, TypeProductDto>().ReverseMap();
         CreateMap<TypeProduct, TypeProductDetailDto>()
-            .ForMember((dest =>
-                dest.ProductsCount), opt =>
-                opt.MapFrom(src =>
-                    src.Products!.Count));
+            .ForMember(dest => dest.ProductsCount, 
+                opt => opt.MapFrom(src => src.Products.Count))
+            .ForMember(dest => dest.Products, 
+                opt => opt.MapFrom(src => src.Products));
     }
     
 }

@@ -155,7 +155,7 @@ public class ProductControllerTest
         //Given
         ProductDto productToAdd = _mapper.Map<ProductDto>(_defaultProduct1); 
         //When
-        ActionResult<Product> action = _productController.AddProduct(productToAdd).GetAwaiter().GetResult();
+        ActionResult<ProductDto> action = _productController.AddProduct(productToAdd).GetAwaiter().GetResult();
         var createdResult = action.Result as CreatedAtActionResult;
         var product = createdResult.Value as Product;
         //Then

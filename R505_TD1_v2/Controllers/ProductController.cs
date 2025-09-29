@@ -61,8 +61,11 @@ namespace R505_TD1_v2.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<ActionResult<ProductDetailDTO>> GetById(int id)
         {
-            var result = await  _productManager.GetByIdAsync(id);
-            return result.Value == null ? NotFound() :  _mapper.Map<ProductDetailDTO>(result.Value);
+            var result = await  _context.Products
+                .Include(p => p.BrandNavigation)       // charge la marque
+                .Include(p => p.TypeProductNavigation) // charge le type de produit
+                .FirstOrDefaultAsync(p => p.IdProduct == id);
+            return result == null ? NotFound() :  _mapper.Map<ProductDetailDTO>(result);
         }
         
         // GET: api/Produits/id/{id}
