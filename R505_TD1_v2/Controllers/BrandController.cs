@@ -49,7 +49,7 @@ public class BrandController : Controller
     public async Task<ActionResult<BrandDetailDTO>> GetById(int id)
     {
         var result =  await _brandManager.GetByIdAsync(id);
-        return result.Value != null ? _mapper.Map<BrandDetailDTO>(result) : NotFound();
+        return result.Value != null ? _mapper.Map<BrandDetailDTO>(result.Value) : NotFound();
     }
     
     // GET: api/Produits/id/{id}
@@ -119,7 +119,7 @@ public class BrandController : Controller
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public async Task<ActionResult<Brand>> AddBrand(BrandDTO brandDto)
+    public async Task<ActionResult<BrandDTO>> AddBrand(BrandDTO brandDto)
     {
         if (!ModelState.IsValid)
         {

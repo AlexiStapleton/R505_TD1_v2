@@ -10,6 +10,7 @@ using R505_TD1_v2.DTO;
 using R505_TD1_v2.Models;
 using R505_TD1_v2.Models.EntityFramework;
 using R505_TD1_v2.Models.Repository;
+using SQLitePCL;
 
 namespace R505_TD1_v2.Controllers
 {
@@ -19,11 +20,13 @@ namespace R505_TD1_v2.Controllers
     {
         private readonly IMapper _mapper;
         private readonly IDataRepository<Product> _productManager;
+        private readonly ProductsdbContext _context;
 
-        public ProductController(IMapper mapper, IDataRepository<Product> manager)
+        public ProductController(IMapper mapper, IDataRepository<Product> manager, ProductsdbContext dbContext)
         {
             _mapper = mapper;
             _productManager = manager;
+            _context = dbContext;
         }
 
         // GET: api/Product
@@ -38,8 +41,11 @@ namespace R505_TD1_v2.Controllers
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         public async Task<ActionResult<IEnumerable<ProductDto>>> GetAll()
         {
-            IEnumerable<ProductDto> result =  _mapper.Map<IEnumerable<ProductDto>>(await _productManager.GetAllAsync());
-            return new ActionResult<IEnumerable<ProductDto>>(result);
+            IEnumerable<Product> result =  await _context.Products
+                .Include(p => p.BrandNavigation)
+                .Include(p => p.TypeProductNavigation)
+                .ToListAsync();//_mapper.Map<IEnumerable<ProductDto>>(await _productManager.GetAllAsync());
+            return new ActionResult<IEnumerable<ProductDto>>(_mapper.Map<IEnumerable<ProductDto>>(result));
         }
 
         // GET: api/Product/5
@@ -127,15 +133,59 @@ namespace R505_TD1_v2.Controllers
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<ActionResult<Product>> AddProduct(ProductDto productDto)
+        public async Task<ActionResult<ProductDto>> AddProduct(ProductDto productDto)
         {
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
             }
             Product product = _mapper.Map<Product>(productDto);
+
+            if (!string.IsNullOrWhiteSpace(productDto.TypeProduct))
+            {
+                var existingTypeProduct = await _context.TypeProducts
+                    .FirstOrDefaultAsync(tp => tp.Name.ToLower() == productDto.TypeProduct.ToLower());
+                
+                if (existingTypeProduct != null)
+                {
+                    product.TypeProductNavigation = existingTypeProduct;
+                }
+                else
+                {
+                    TypeProduct typeProduct = new TypeProduct()
+                    {
+                        Name = productDto.TypeProduct
+                    };
+                    await _context.TypeProducts.AddAsync(typeProduct);
+                    await _context.SaveChangesAsync();
+                    product.TypeProductNavigation = typeProduct;
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(productDto.Brand))
+            {
+                var existingBrand = await _context.Brands
+                    .FirstOrDefaultAsync(b => b.Name == productDto.Brand);
+                
+                if (existingBrand != null)
+                {
+                    product.BrandNavigation = existingBrand;
+                }
+                else
+                {
+                    Brand brand = new Brand()
+                    {
+                        Name = productDto.Brand
+                    };
+                    await _context.Brands.AddAsync(brand);
+                    await _context.SaveChangesAsync();
+                    product.BrandNavigation = brand;
+                }
+                
+            }
+            
             await _productManager.AddAsync(product);
-            return CreatedAtAction("GetById", new { id = product.IdProduct }, product);
+            return CreatedAtAction("GetById", new { id = product.IdProduct }, productDto);
         }
 
         // DELETE: api/Product/5

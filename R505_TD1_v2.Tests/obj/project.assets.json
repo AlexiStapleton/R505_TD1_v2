@@ -14519,20 +14519,20 @@
     ]
   },
   "packageFolders": {
-    "/home/alexis/.nuget/packages/": {}
+    "/Users/alexisstapleton/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/home/alexis/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/R505_TD1_v2.Tests.csproj",
+      "projectUniqueName": "/Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/R505_TD1_v2.Tests.csproj",
       "projectName": "R505_TD1_v2.Tests",
-      "projectPath": "/home/alexis/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/R505_TD1_v2.Tests.csproj",
-      "packagesPath": "/home/alexis/.nuget/packages/",
-      "outputPath": "/home/alexis/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/obj/",
+      "projectPath": "/Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/R505_TD1_v2.Tests.csproj",
+      "packagesPath": "/Users/alexisstapleton/.nuget/packages/",
+      "outputPath": "/Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/obj/",
       "projectStyle": "PackageReference",
       "crossTargeting": true,
       "configFilePaths": [
-        "/home/alexis/.nuget/NuGet/NuGet.Config"
+        "/Users/alexisstapleton/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net8.0"
@@ -14544,8 +14544,8 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "/home/alexis/RiderProjects/R505_TD1_v2/R505_TD1_v2/R505_TD1_v2.csproj": {
-              "projectPath": "/home/alexis/RiderProjects/R505_TD1_v2/R505_TD1_v2/R505_TD1_v2.csproj"
+            "/Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2/R505_TD1_v2.csproj": {
+              "projectPath": "/Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2/R505_TD1_v2.csproj"
             }
           }
         }
@@ -14606,7 +14606,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/8.0.414/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "/Users/alexisstapleton/.dotnet/sdk/8.0.414/PortableRuntimeIdentifierGraph.json"
       }
     }
   },

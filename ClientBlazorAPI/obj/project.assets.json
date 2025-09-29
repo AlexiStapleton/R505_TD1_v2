@@ -2017,19 +2017,19 @@
     ]
   },
   "packageFolders": {
-    "/home/alexis/.nuget/packages/": {}
+    "/Users/alexisstapleton/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/home/alexis/RiderProjects/R505_TD1_v2/ClientBlazorAPI/ClientBlazorAPI.csproj",
+      "projectUniqueName": "/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/ClientBlazorAPI.csproj",
       "projectName": "ClientBlazorAPI",
-      "projectPath": "/home/alexis/RiderProjects/R505_TD1_v2/ClientBlazorAPI/ClientBlazorAPI.csproj",
-      "packagesPath": "/home/alexis/.nuget/packages/",
-      "outputPath": "/home/alexis/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/",
+      "projectPath": "/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/ClientBlazorAPI.csproj",
+      "packagesPath": "/Users/alexisstapleton/.nuget/packages/",
+      "outputPath": "/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/home/alexis/.nuget/NuGet/NuGet.Config"
+        "/Users/alexisstapleton/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net8.0"
@@ -2106,7 +2106,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/8.0.414/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "/Users/alexisstapleton/.dotnet/sdk/8.0.414/PortableRuntimeIdentifierGraph.json"
       }
     },
     "runtimes": {

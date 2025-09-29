@@ -1,4 +1,6 @@
+using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using R505_TD1_v2.DTO;
 using R505_TD1_v2.Models;
 using R505_TD1_v2.Models.Repository;
 
@@ -9,10 +11,12 @@ namespace R505_TD1_v2.Controllers;
 public class TypeProductController : Controller
 {
     private readonly IDataRepository<TypeProduct> _typeProductManager;
+    private readonly IMapper _mapper;
 
-    public TypeProductController(IDataRepository<TypeProduct> manager)
+    public TypeProductController(IDataRepository<TypeProduct> manager, IMapper mapper)
     {
         _typeProductManager = manager;
+        _mapper = mapper;
     }
 
     // GET: api/Product
@@ -25,9 +29,9 @@ public class TypeProductController : Controller
     [HttpGet]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
-    public async Task<IEnumerable<TypeProduct?>> GetAll()
+    public async Task<IEnumerable<TypeProductDto?>> GetAll()
     {
-        IEnumerable<TypeProduct> actionResult = await _typeProductManager.GetAllAsync();
+        IEnumerable<TypeProductDto> actionResult = _mapper.Map<IEnumerable<TypeProductDto>>(await _typeProductManager.GetAllAsync());
         return  actionResult;
     }
 
@@ -42,14 +46,14 @@ public class TypeProductController : Controller
     [HttpGet("{id}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<ActionResult<TypeProduct>> GetById(int id)
+    public async Task<ActionResult<TypeProductDetailDto>> GetById(int id)
     {
         ActionResult<TypeProduct> result = await _typeProductManager.GetByIdAsync(id);
         if (result.Value == null)
         {
             return NotFound();
         } 
-        return result;
+        return _mapper.Map<TypeProductDetailDto>(result.Value);
     }
     
     // GET: api/Produits/id/{id}
@@ -65,14 +69,14 @@ public class TypeProductController : Controller
     [ProducesResponseType(typeof(TypeProduct),StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<ActionResult<TypeProduct>> GetByName(string name)
+    public async Task<ActionResult<TypeProductDetailDto>> GetByName(string name)
     {
         ActionResult<TypeProduct> result = await _typeProductManager.GetByStringAsync(name);
         if (result.Value == null)
         {
             return NotFound();
         } 
-        return result;
+        return _mapper.Map<TypeProductDetailDto>(result.Value);
     }
 
     // PUT: api/Product/5
@@ -89,9 +93,9 @@ public class TypeProductController : Controller
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public async Task<IActionResult> PutProduct(int id, TypeProduct typeProduct)
+    public async Task<IActionResult> PutProduct(int id, TypeProductDto typeProductDto)
     {
-        if (id != typeProduct.IdTypeProduct)
+        if (id != typeProductDto.IdTypeProduct)
         {
             return BadRequest();
         }
@@ -103,7 +107,7 @@ public class TypeProductController : Controller
             return NotFound();
         }
         
-        await _typeProductManager.UpdateAsync(bdToUpdate.Value, typeProduct);
+        await _typeProductManager.UpdateAsync(bdToUpdate.Value, _mapper.Map<TypeProduct>(typeProductDto));
         return NoContent();
     }
 
@@ -119,14 +123,14 @@ public class TypeProductController : Controller
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public async Task<ActionResult<TypeProduct>> AddProduct(TypeProduct typeproduit)
+    public async Task<ActionResult<TypeProductDto>> AddProduct(TypeProductDto typeProductDto)
     {
         if (!ModelState.IsValid)
         {
             return BadRequest(ModelState);
         }
-        _typeProductManager.AddAsync(typeproduit);
-        return CreatedAtAction("GetBrand", new { id = typeproduit.IdTypeProduct }, typeproduit);
+        _typeProductManager.AddAsync(_mapper.Map<TypeProduct>(typeProductDto));
+        return CreatedAtAction("GetBrand", new { id = typeProductDto.IdTypeProduct }, typeProductDto);
     }
 
     // DELETE: api/Product/5

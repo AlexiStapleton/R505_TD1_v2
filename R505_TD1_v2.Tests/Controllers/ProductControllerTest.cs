@@ -46,7 +46,7 @@ public class ProductControllerTest
         InitializeDefaultProducts();
         
         var manager = new CRUDManager<Product>(_context);
-        _productController = new ProductController(_mapper, manager);
+        _productController = new ProductController(_mapper, manager, _context);
         
     }
     

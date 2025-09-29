@@ -7,9 +7,9 @@ namespace R505_TD1_v2.Models.EntityFramework;
 
 public partial class ProductsdbContext : DbContext
 {
-    public DbSet<Product> Products { get; set; }
-    public DbSet<Brand> Brands { get; set; }
-    public DbSet<TypeProduct> TypeProducts { get; set; }
+    public DbSet<Product> Products { get; set; } = null!;
+    public DbSet<Brand> Brands { get; set; } = null!;
+    public DbSet<TypeProduct> TypeProducts { get; set; } = null!;
     public ProductsdbContext()
     {
     }
