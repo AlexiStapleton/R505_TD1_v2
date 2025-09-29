@@ -11,10 +11,12 @@ namespace R505_TD1_v2.Controllers;
 public class BrandController : Controller
 {
     private readonly IDataRepository<Brand> _brandManager;
+    private readonly IMapper _mapper;
 
-    public BrandController(IDataRepository<Brand> manager)
+    public BrandController(IDataRepository<Brand> manager, IMapper mapper)
     {
         _brandManager = manager;
+        _mapper = mapper;
     }
 
     // GET: api/Product
@@ -27,10 +29,10 @@ public class BrandController : Controller
     [HttpGet]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
-    public async Task<ActionResult<IEnumerable<Brand?>>> GetAll()
+    public async Task<ActionResult<IEnumerable<BrandDTO?>>> GetAll()
     {
-        IEnumerable<Brand> actionResult = await _brandManager.GetAllAsync();
-        return new ActionResult<IEnumerable<Brand>>(actionResult);
+        IEnumerable<BrandDTO> actionResult = _mapper.Map<IEnumerable<BrandDTO>>(await _brandManager.GetAllAsync());
+        return new ActionResult<IEnumerable<BrandDTO>>(actionResult);
     }
 
     // GET: api/Product/5
@@ -44,14 +46,10 @@ public class BrandController : Controller
     [HttpGet("{id}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<ActionResult<Brand>> GetById(int id)
+    public async Task<ActionResult<BrandDetailDTO>> GetById(int id)
     {
-        ActionResult<Brand> result = await _brandManager.GetByIdAsync(id);
-        if (result.Value == null)
-        {
-            return NotFound();
-        } 
-        return result;
+        var result =  await _brandManager.GetByIdAsync(id);
+        return result.Value != null ? _mapper.Map<BrandDetailDTO>(result) : NotFound();
     }
     
     // GET: api/Produits/id/{id}
@@ -67,14 +65,14 @@ public class BrandController : Controller
     [ProducesResponseType(typeof(ProductDetailDTO),StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<ActionResult<Brand>> GetByName(string name)
+    public async Task<ActionResult<BrandDetailDTO>> GetByName(string name)
     {
-        ActionResult<Brand> result = await _brandManager.GetByStringAsync(name);
+        var result = await _brandManager.GetByStringAsync(name);
         if (result.Value == null)
         {
             return NotFound();
         } 
-        return result;
+        return _mapper.Map<BrandDetailDTO>(result.Value);
     }
 
     // PUT: api/Product/5
@@ -91,21 +89,21 @@ public class BrandController : Controller
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public async Task<IActionResult> PutBrand(int id, Brand brand)
+    public async Task<IActionResult> PutBrand(int id, BrandDTO brandDto)
     {
-        if (id != brand.IdBrand)
+        if (id != brandDto.IdBrand)
         {
             return BadRequest();
         }
 
-        ActionResult<Brand> brandToUpdate = await _brandManager.GetByIdAsync(id);
+        ActionResult<Brand?> brandToUpdate = await _brandManager.GetByIdAsync(id);
 
         if (brandToUpdate.Value == null)
         {
             return NotFound();
         }
         
-        await _brandManager.UpdateAsync(brandToUpdate.Value, brand);
+        await _brandManager.UpdateAsync(brandToUpdate.Value, _mapper.Map<Brand>(brandDto));
         return NoContent();
     }
 
@@ -114,21 +112,21 @@ public class BrandController : Controller
     /// <summary>
     /// Ajoute un nouveau produit à la base de donnees.
     /// </summary>
-    /// <param name="produit">Les donnees du produit on ete ajouter.</param>
+    /// <param name="brandDto">Les donnees du produit on ete ajouter.</param>
     /// <returns>Une reponse HTTP contenant le produit cree.</returns>
     /// <response code="201">Le produit a ete cree avec succes.</response>
     /// <response code="400">Les donnees fournies sont invalides ou incompletes.</response>
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public async Task<ActionResult<Brand>> AddBrand(Brand brand)
+    public async Task<ActionResult<Brand>> AddBrand(BrandDTO brandDto)
     {
         if (!ModelState.IsValid)
         {
             return BadRequest(ModelState);
         }
-        await _brandManager.AddAsync(brand);
-        return CreatedAtAction("GetById", new { id = brand.IdBrand }, brand);
+        await _brandManager.AddAsync(_mapper.Map<Brand>(brandDto));
+        return CreatedAtAction("GetById", new { id = brandDto.IdBrand }, brandDto);
     }
 
     // DELETE: api/Product/5

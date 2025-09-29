@@ -120,7 +120,7 @@ namespace R505_TD1_v2.Controllers
         /// <summary>
         /// Ajoute un nouveau produit à la base de donnees.
         /// </summary>
-        /// <param name="produit">Les donnees du produit on ete ajouter.</param>
+        /// <param name="productDto">Les donnees du produit on ete ajouter.</param>
         /// <returns>Une reponse HTTP contenant le produit cree.</returns>
         /// <response code="201">Le produit a ete cree avec succes.</response>
         /// <response code="400">Les donnees fournies sont invalides ou incompletes.</response>
