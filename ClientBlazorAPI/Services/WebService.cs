@@ -2,41 +2,50 @@ using System.Net.Http.Json;
 using ClientBlazorAPI.Models;
 namespace ClientBlazorAPI.Services;
 
-public class WebService : IService<Product>
+public class WebService<TEntity> : IService<TEntity> where TEntity : class
 {
-    private readonly HttpClient _client = new()
+    private readonly HttpClient _client;
+    private readonly string _endpoint;
+    
+    
+    public WebService(HttpClient httpclient, string endpoint)
     {
-        BaseAddress = new Uri("http://localhost:5104/api/")
-    };
-
-    public async Task<List<Product>?> GetAllAsync()
-    {
-        return await _client.GetFromJsonAsync<List<Product>?>("products");
+        _client = httpclient;
+        _endpoint = endpoint;
     }
 
-    public async Task<Product?> GetByIdAsync(int id)
+    public async Task<List<TEntity>?> GetAllAsync()
     {
-        return await _client.GetFromJsonAsync<Product?>($"products/{id}");
+        return await _client.GetFromJsonAsync<List<TEntity>?>($"{_endpoint}");
     }
 
-    public async Task AddAsync(Product entity)
+    public async Task<TEntity?> GetByIdAsync(int id)
     {
-        await _client.PostAsJsonAsync<Product>("products", entity);
+        return await _client.GetFromJsonAsync<TEntity?>($"{_endpoint}/{id}");
     }
 
-    public async Task UpdateAsync(Product updatedEntity)
+    public async Task AddAsync(TEntity entity)
     {
-        await _client.PutAsJsonAsync<Product>($"products/{updatedEntity.IdProduct}", updatedEntity);
+        await _client.PostAsJsonAsync<TEntity>($"{_endpoint}", entity);
+    }
+
+    public async Task UpdateAsync(TEntity updatedEntity)
+    {
+        var idProp = updatedEntity.GetType().GetProperty("Id") ??
+                     updatedEntity.GetType().GetProperty($"Id{typeof(TEntity).Name}");
+        if (idProp == null) throw new Exception("Id property not found on entity");
+        var id = idProp.GetValue(updatedEntity);
+        await _client.PutAsJsonAsync($"{_endpoint}/{id}", updatedEntity);
     }
 
     public async Task DeleteAsync(int id)
     {
-        await _client.DeleteAsync($"products/{id}");
+        await _client.DeleteAsync($"{_endpoint}/{id}");
     }
 
-    public async Task<Product?> GetByNameAsync(string name)
+    public async Task<TEntity?> GetByNameAsync(string name)
     {
-        var response = await _client.GetFromJsonAsync<Product?>($"products/name/{name}");
+        var response = await _client.GetFromJsonAsync<TEntity?>($"{_endpoint}/name/{name}");
         return response;
     }
 }

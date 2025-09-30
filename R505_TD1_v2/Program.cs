@@ -16,7 +16,7 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AllowBlazor",
         policy =>
         {
-            policy.WithOrigins("https://localhost:5293") // ton Blazor
+            policy.WithOrigins("http://localhost:5293", "https://localhost:7269") // ton Blazor
                 .AllowAnyHeader()
                 .AllowAnyMethod();
         });
@@ -43,9 +43,10 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseCors("allowBlazor");
+
 app.UseHttpsRedirection();
 
+app.UseCors("AllowBlazor");
 app.UseAuthorization();
 
 app.MapControllers();

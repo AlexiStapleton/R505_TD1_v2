@@ -1,0 +1,28 @@
+@page "/products"
+@using ClientBlazorAPI.Models
+@using ClientBlazorAPI.Services
+@using ClientBlazorAPI.ViewModels
+@inject ProductsViewModel ViewModel
+
+<h3>Produits</h3>
+
+@if (ViewModel.Products == null)
+{
+    <p><em>Chargement...</em></p>
+}
+else
+{
+    <ul>
+        @foreach (var product in ViewModel.Products)
+        {
+            <li>@product.Name - @product.Brand - @product.TypeProduct</li>
+        }
+    </ul>
+}
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        await ViewModel.LoadProductsAsync();
+    }
+}
