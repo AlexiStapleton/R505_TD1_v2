@@ -32,6 +32,7 @@ public class ProductsViewModel
         if (!confirmed)
         {
             await _webService.DeleteAsync(id);
+            
         }
     }
     
