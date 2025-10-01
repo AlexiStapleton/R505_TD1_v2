@@ -1,4 +1,5 @@
 @page "/brands"
+@using ClientBlazorAPI.Models
 @using ClientBlazorAPI.ViewModels
 @inject BrandsViewModel ViewModel
 <h3>Les Marques</h3>
@@ -9,10 +10,13 @@
 }
 else
 {
+    List<Brand> brands = ViewModel.Brands;
     <ul>
-        @foreach (var brand in ViewModel.Brands)
+        @foreach (var brand in brands)
         {
-            <li>@brand.Name</li>
+            <a href="/branddetail/@brand.IdBrand">
+                <li>@brand.Name</li>
+            </a>
         }
     </ul>
 }

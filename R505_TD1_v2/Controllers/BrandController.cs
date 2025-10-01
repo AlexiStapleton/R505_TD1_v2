@@ -10,10 +10,10 @@ namespace R505_TD1_v2.Controllers;
 [ApiController]
 public class BrandController : Controller
 {
-    private readonly IDataRepository<Brand> _brandManager;
+    private readonly BrandManager _brandManager;
     private readonly IMapper _mapper;
 
-    public BrandController(IDataRepository<Brand> manager, IMapper mapper)
+    public BrandController(BrandManager manager, IMapper mapper)
     {
         _brandManager = manager;
         _mapper = mapper;
@@ -48,7 +48,7 @@ public class BrandController : Controller
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<BrandDetailDTO>> GetById(int id)
     {
-        var result =  await _brandManager.GetByIdAsync(id);
+        ActionResult<Brand> result = await _brandManager.GetByIdWithProductsAsync(id);
         return result.Value != null ? _mapper.Map<BrandDetailDTO>(result.Value) : NotFound();
     }
     

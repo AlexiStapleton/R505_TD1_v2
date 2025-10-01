@@ -12,11 +12,13 @@
 }
 else
 {
+    List<Product> products = ViewModel.Products;
     <ul>
-        @foreach (var product in ViewModel.Products)
+        @foreach (var product in products)
         {
-            <a href="ProductDetail/@product.IdProduct">Link</a>
-            <li>@product.Name - @product.Brand - @product.TypeProduct</li>
+            <a href="ProductDetail/@product.IdProduct">
+                <li>@product.Name - @product.Brand - @product.TypeProduct</li>
+            </a>
         }
     </ul>
 }

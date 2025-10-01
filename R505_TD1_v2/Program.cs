@@ -32,6 +32,7 @@ builder.Services.AddScoped<IDataRepository<Brand>, CRUDManager<Brand>>();
 builder.Services.AddScoped<IDataRepository<TypeProduct>, CRUDManager<TypeProduct>>();
 
 builder.Services.AddScoped<TypeProductManager>();
+builder.Services.AddScoped<BrandManager>();
 builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 
 var app = builder.Build();

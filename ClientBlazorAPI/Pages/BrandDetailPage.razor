@@ -1,0 +1,33 @@
+@page "/branddetail/{Id:int}"
+@using ClientBlazorAPI.Models
+@using ClientBlazorAPI.ViewModels
+@inject BrandsViewModel ViewModel
+<h3>Détail de la marque</h3>
+@if (ViewModel.BrandGet == null)
+{
+    <p><em>Chargement...</em></p>
+}
+else
+{
+    Brand brand = ViewModel.BrandGet;
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">@brand.Name</h5>
+            @foreach (var product in brand.Products)
+            {
+                <a href="/ProductDetail/@product.IdProduct">
+                    <li>@product.Name</li>
+                </a>
+            }
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+    protected override async Task OnInitializedAsync()
+    {
+        await ViewModel.GetBrandAsync(Id);
+    }
+
+}

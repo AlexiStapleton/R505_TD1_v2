@@ -26,6 +26,10 @@ build_property._RazorSourceGeneratorDebug =
 build_metadata.AdditionalFiles.TargetPath = QXBwLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
+[/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/Pages/BrandDetailPage.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQnJhbmREZXRhaWxQYWdlLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
 [/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/Pages/BrandsPage.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQnJhbmRzUGFnZS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
