@@ -13,7 +13,7 @@ public class TypeProductsViewModel
     }
     
     public List<TypeProduct>? TypeProducts { get; private set; }
-    public async Task GetTypeProducts()
+    public async Task LoadsTypeProductsAsync()
     {
         TypeProducts = await _webService.GetAllAsync();
     }

@@ -1,0 +1,26 @@
+@page "/brands"
+@using ClientBlazorAPI.ViewModels
+@inject BrandsViewModel ViewModel
+<h3>Les Marques</h3>
+
+@if (ViewModel.Brands == null)
+{
+    <p><em>Chargement...</em></p>
+}
+else
+{
+    <ul>
+        @foreach (var brand in ViewModel.Brands)
+        {
+            <li>@brand.Name</li>
+        }
+    </ul>
+}
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        await ViewModel.LoadBrandsAsymc();
+    }
+
+}

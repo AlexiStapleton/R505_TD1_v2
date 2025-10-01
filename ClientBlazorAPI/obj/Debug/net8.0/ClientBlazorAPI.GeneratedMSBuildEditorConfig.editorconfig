@@ -26,6 +26,10 @@ build_property._RazorSourceGeneratorDebug =
 build_metadata.AdditionalFiles.TargetPath = QXBwLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
+[/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/Pages/BrandsPage.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQnJhbmRzUGFnZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
 [/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/Pages/Counter.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQ291bnRlci5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
@@ -36,6 +40,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/Pages/ProductsPage.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXMvUHJvZHVjdHNQYWdlLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/Pages/TypeProductsPage.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvVHlwZVByb2R1Y3RzUGFnZS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
 [/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/Pages/Weather.razor]

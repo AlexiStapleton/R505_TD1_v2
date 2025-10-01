@@ -12,9 +12,10 @@ public class BrandsViewModel
         _webService = webService;
     }
     
-    public List<Brand>? Brands { get; private set; }
-    public async Task GetBrands()
+    
+    public async Task LoadBrandsAsymc()
     {
         Brands = await _webService.GetAllAsync();
     }
+    public List<Brand>? Brands { get; private set; }
 }
