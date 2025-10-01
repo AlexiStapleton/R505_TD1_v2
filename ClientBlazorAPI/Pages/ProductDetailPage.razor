@@ -1,4 +1,5 @@
 @page "/ProductDetail/{Id:int}"
+@using ClientBlazorAPI.Models
 @using ClientBlazorAPI.ViewModels
 @inject ProductsViewModel ViewModel
 <h3>Détail du produit</h3>
@@ -8,14 +9,15 @@
 }
 else
 {
-    
+    Product product = ViewModel.ProductGet;
     <div class="card">
         <div class="card-body">
-            <h4>@ViewModel.ProductGet.Name</h4>
-            <img src="@ViewModel.ProductGet.UriPhoto" alt="@ViewModel.ProductGet.Name" width="200"/>
-            <p>@ViewModel.ProductGet.DescriptionProduct</p>
-            <p><b>Marque :</b> @ViewModel.ProductGet.Brand</p>
-            <p><b>Type :</b> @ViewModel.ProductGet.TypeProduct</p>
+            <h4>@product.Name</h4>
+            <img src="@product.UriPhoto" alt="@product.Name" width="200"/>
+            <p>@product.DescriptionProduct</p>
+            <p><b>Marque :</b> @product.Brand</p>
+            <p><b>Type :</b> @product.TypeProduct</p>
+            <button onclick="() => @ViewModel.DeleteProductAsync(product.IdProduct)">Supprimer</button>
         </div>
     </div>
 }

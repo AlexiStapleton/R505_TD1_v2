@@ -1,5 +1,7 @@
 using ClientBlazorAPI.Models;
 using ClientBlazorAPI.Services;
+using Microsoft.AspNetCore.Components;
+using Microsoft.JSInterop;
 
 namespace ClientBlazorAPI.ViewModels;
 
@@ -22,6 +24,15 @@ public class ProductsViewModel
     public async Task LoadProductsAsync()
     {
         Products = await _webService.GetAllAsync();
+    }
+    [Inject] IJSRuntime JS { get; set; } = null!;
+    public async Task DeleteProductAsync(int id)
+    {
+        bool confirmed = await JS.InvokeAsync<bool>("confirm", $"Voulez-vous vraiment supprimer le produit {id} ?");
+        if (!confirmed)
+        {
+            await _webService.DeleteAsync(id);
+        }
     }
     
 }
