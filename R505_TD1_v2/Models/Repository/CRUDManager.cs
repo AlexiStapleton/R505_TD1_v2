@@ -26,7 +26,7 @@ public class CRUDManager<TEntity> : IDataRepository<TEntity> where TEntity : cla
 
     public async Task<ActionResult<TEntity?>> GetByStringAsync(string str)
     {
-        return  await _dbSet.FirstOrDefaultAsync(e => e.Name == str);
+        return  await _dbSet.FirstOrDefaultAsync(e => e.Name.ToLower() == str.ToLower());
     }
 
     public async Task AddAsync(TEntity entity)
@@ -43,6 +43,10 @@ public class CRUDManager<TEntity> : IDataRepository<TEntity> where TEntity : cla
 
     public async Task DeleteAsync(TEntity entity)
     {
+        if (_context.Entry(entity).State == EntityState.Detached)
+        {
+            _dbSet.Attach(entity);
+        }
         _dbSet.Remove(entity);
         await _context.SaveChangesAsync();
     }

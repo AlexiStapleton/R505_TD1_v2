@@ -38,11 +38,11 @@ public class Product : IHasName
     
     [ForeignKey(nameof(IdBrand))]
     [InverseProperty(nameof(Brand.Products))]
-    public virtual Brand BrandNavigation { get; set; }
+    public virtual Brand? BrandNavigation { get; set; }
     
     [ForeignKey(nameof(IdTypeProduct))]
     [InverseProperty(nameof(TypeProduct.Products))]
-    public virtual TypeProduct TypeProductNavigation { get; set; }
+    public virtual TypeProduct? TypeProductNavigation { get; set; }
 
     protected bool Equals(Product other)
     {

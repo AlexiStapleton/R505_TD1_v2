@@ -15,6 +15,7 @@ else
     <ul>
         @foreach (var product in ViewModel.Products)
         {
+            <a href="ProductDetail/@product.IdProduct">Link</a>
             <li>@product.Name - @product.Brand - @product.TypeProduct</li>
         }
     </ul>

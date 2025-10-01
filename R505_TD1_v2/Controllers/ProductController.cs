@@ -62,8 +62,8 @@ namespace R505_TD1_v2.Controllers
         public async Task<ActionResult<ProductDetailDTO>> GetById(int id)
         {
             var result = await  _context.Products
-                .Include(p => p.BrandNavigation)       // charge la marque
-                .Include(p => p.TypeProductNavigation) // charge le type de produit
+                .Include(p => p.BrandNavigation)
+                .Include(p => p.TypeProductNavigation)
                 .FirstOrDefaultAsync(p => p.IdProduct == id);
             return result == null ? NotFound() :  _mapper.Map<ProductDetailDTO>(result);
         }
@@ -106,7 +106,7 @@ namespace R505_TD1_v2.Controllers
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> PutProduct(int id, ProductDto productDto)
+        public async Task<IActionResult> PutProduct(int id, ProductDetailDTO productDto)
         {
             if (id != productDto.IdProduct)
             {
@@ -136,59 +136,19 @@ namespace R505_TD1_v2.Controllers
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<ActionResult<ProductDto>> AddProduct(ProductDto productDto)
+        public async Task<ActionResult<ProductDetailDTO>> AddProduct(ProductDetailDTO productDto)
         {
+            Product product = _mapper.Map<Product>(productDto);
+            
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
             }
-            Product product = _mapper.Map<Product>(productDto);
 
-            if (!string.IsNullOrWhiteSpace(productDto.TypeProduct))
-            {
-                var existingTypeProduct = await _context.TypeProducts
-                    .FirstOrDefaultAsync(tp => tp.Name.ToLower() == productDto.TypeProduct.ToLower());
-                
-                if (existingTypeProduct != null)
-                {
-                    product.TypeProductNavigation = existingTypeProduct;
-                }
-                else
-                {
-                    TypeProduct typeProduct = new TypeProduct()
-                    {
-                        Name = productDto.TypeProduct
-                    };
-                    await _context.TypeProducts.AddAsync(typeProduct);
-                    await _context.SaveChangesAsync();
-                    product.TypeProductNavigation = typeProduct;
-                }
-            }
-
-            if (!string.IsNullOrWhiteSpace(productDto.Brand))
-            {
-                var existingBrand = await _context.Brands
-                    .FirstOrDefaultAsync(b => b.Name == productDto.Brand);
-                
-                if (existingBrand != null)
-                {
-                    product.BrandNavigation = existingBrand;
-                }
-                else
-                {
-                    Brand brand = new Brand()
-                    {
-                        Name = productDto.Brand
-                    };
-                    await _context.Brands.AddAsync(brand);
-                    await _context.SaveChangesAsync();
-                    product.BrandNavigation = brand;
-                }
-                
-            }
             
             await _productManager.AddAsync(product);
-            return CreatedAtAction("GetById", new { id = product.IdProduct }, productDto);
+            var resultDto = _mapper.Map<ProductDetailDTO>(product);
+            return CreatedAtAction("GetById", new { id = product.IdProduct }, resultDto);
         }
 
         // DELETE: api/Product/5

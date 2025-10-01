@@ -12,10 +12,16 @@ public class ProductsViewModel
         _webService = webService;
     }
     
+    public Product? ProductGet { get; private set; }
+    public List<Product>? Products { get; private set; }
+
+    public async Task GetProductsAsync(int id)
+    {
+        ProductGet = await _webService.GetByIdAsync(id);
+    }
     public async Task LoadProductsAsync()
     {
         Products = await _webService.GetAllAsync();
     }
-    public List<Product>? Products { get; private set; }
     
 }
