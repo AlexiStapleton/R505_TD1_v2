@@ -4,6 +4,11 @@
 @inject BrandsViewModel ViewModel
 <h3>Les Marques</h3>
 
+
+<button type="button" class="btn btn-outline-primary" @onclick="ShowAddBrandModal">
+    <i class="bi bi-plus"></i> Nouveau
+</button>
+
 @if (ViewModel.Brands == null)
 {
     <p><em>Chargement...</em></p>
@@ -20,11 +25,20 @@ else
         }
     </ul>
 }
-
+<AddBrandModal 
+    IsVisible="@showBrandModal" 
+    OnCancel="HideBrandModal" />
 @code {
+    private bool showBrandModal = false;
+    
     protected override async Task OnInitializedAsync()
     {
         await ViewModel.LoadBrandsAsync();
     }
-
+    
+    private void ShowAddBrandModal() => showBrandModal = true;
+    private void HideBrandModal() => showBrandModal = false;
+    
+    // private void ShowAddTypeModal() => showTypeModal = true;
+    // private void HideTypeModal() => showTypeModal = false;
 }
