@@ -31,7 +31,8 @@
 
     <div class="mb-3">
         <label class="form-label">Type de produit</label>
-        <select>
+        <select @bind="newProduct.IdTypeProduct" class="form-select">
+            <option value="">Selectionner un type de produit</option>       
             @foreach (var typeProduct in TypeProductsViewModel.TypeProducts)
             {
                 <option value="@typeProduct.IdTypeProduct">@typeProduct.Name</option>
@@ -41,10 +42,11 @@
 
     <div class="mb-3">
         <label class="form-label">Marque</label>
-        <select>
+        <select @bind="newProduct.IdBrand" class="form-select">
+            <option value="">Selectionner une Marque</option>
             @foreach (var brand in BrandsViewModel.Brands)
             {
-                <option value="@brand.IdBrand">@brand.Name</option>
+                <option Value="@brand.IdBrand">@brand.Name</option>
             }
         </select>
     </div>
