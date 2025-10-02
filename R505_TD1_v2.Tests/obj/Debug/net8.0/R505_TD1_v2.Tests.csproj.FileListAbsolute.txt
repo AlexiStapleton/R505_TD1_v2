@@ -1371,3 +1371,5 @@ C:/Users/stapleta/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/A
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/obj/Debug/net8.0/R505_TD1_v2.Tests.genruntimeconfig.cache
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/obj/Debug/net8.0/ref/R505_TD1_v2.Tests.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.InMemory.dll
+/Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/Castle.Core.dll
+/Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/Moq.dll

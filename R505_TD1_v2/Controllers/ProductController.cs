@@ -22,7 +22,7 @@ namespace R505_TD1_v2.Controllers
         private readonly IDataRepository<Product> _productManager;
         private readonly ProductsdbContext _context;
 
-        public ProductController(IMapper mapper, IDataRepository<Product> manager, ProductsdbContext dbContext)
+        public ProductController(IMapper mapper, IDataRepository<Product> manager, ProductsdbContext? dbContext = null)
         {
             _mapper = mapper;
             _productManager = manager;

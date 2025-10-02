@@ -29,10 +29,10 @@ public class TypeProductController : Controller
     [HttpGet]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
-    public async Task<IEnumerable<TypeProductDto?>> GetAll()
+    public async Task<ActionResult<IEnumerable<TypeProductDto?>>> GetAll()
     {
         IEnumerable<TypeProductDto> actionResult = _mapper.Map<IEnumerable<TypeProductDto>>(await _typeProductManager.GetAllAsync());
-        return  actionResult;
+        return new ActionResult<IEnumerable<TypeProductDto?>>(actionResult);
     }
 
     // GET: api/Product/5
@@ -93,7 +93,7 @@ public class TypeProductController : Controller
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public async Task<IActionResult> PutProduct(int id, TypeProductDto typeProductDto)
+    public async Task<IActionResult> PutTypeProduct(int id, TypeProductDto typeProductDto)
     {
         if (id != typeProductDto.IdTypeProduct)
         {
@@ -123,7 +123,7 @@ public class TypeProductController : Controller
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public async Task<ActionResult<TypeProductDto>> AddProduct(TypeProductDto typeProductDto)
+    public async Task<ActionResult<TypeProductDto>> AddTypeProduct(TypeProductDto typeProductDto)
     {
         if (!ModelState.IsValid)
         {
