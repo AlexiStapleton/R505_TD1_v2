@@ -31,7 +31,8 @@ public class ProductControllerTest
     public void Init()
     {
         var builder = new DbContextOptionsBuilder<ProductsdbContext>()
-            .UseNpgsql("Server=localhost;Port=5432;Database=produitdb;Username=postgres;Password=postgres");
+            .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString());
+            //.UseNpgsql("Server=localhost;Port=5432;Database=produitdb;Username=postgres;Password=postgres");
         _context = new ProductsdbContext(builder.Options);
 
         var config = new MapperConfiguration(cfg =>
@@ -41,7 +42,7 @@ public class ProductControllerTest
         
         _mapper = config.CreateMapper();
         
-        CleanupDatabase();
+        //CleanupDatabase();
 
         InitializeDefaultProducts();
         
@@ -153,11 +154,11 @@ public class ProductControllerTest
     public void ShouldAddProduct()
     {
         //Given
-        ProductDto productToAdd = _mapper.Map<ProductDto>(_defaultProduct1); 
+        ProductDetailDTO productToAdd = _mapper.Map<ProductDetailDTO>(_defaultProduct1); 
         //When
-        ActionResult<ProductDto> action = _productController.AddProduct(productToAdd).GetAwaiter().GetResult();
+        ActionResult<ProductDetailDTO> action = _productController.AddProduct(productToAdd).GetAwaiter().GetResult();
         var createdResult = action.Result as CreatedAtActionResult;
-        var product = createdResult.Value as Product;
+        var product = createdResult.Value as ProductDetailDTO;
         //Then
         Product productInDb = _context.Products.Find(product.IdProduct);
         
@@ -172,7 +173,7 @@ public class ProductControllerTest
         //Given
         _context.Products.Add(_defaultProduct1);
         _context.SaveChanges();
-        ProductDto productToUpdate = _mapper.Map<ProductDto>(_defaultProduct1);
+        ProductDetailDTO productToUpdate = _mapper.Map<ProductDetailDTO>(_defaultProduct1);
         productToUpdate.Name = "newName";
         productToUpdate.TypeProduct = "newType";
         productToUpdate.Brand = "newBrand";
@@ -195,7 +196,7 @@ public class ProductControllerTest
         //Given
         _context.Products.Add(_defaultProduct1);
         _context.SaveChanges();
-        ProductDto productToUpdate = _mapper.Map<ProductDto>(_defaultProduct1);
+        ProductDetailDTO productToUpdate = _mapper.Map<ProductDetailDTO>(_defaultProduct1);
         productToUpdate.Name = "newName";
         productToUpdate.Brand = "newBrand";
         
@@ -212,7 +213,7 @@ public class ProductControllerTest
     {
         // Given : Un produit qui n'existe pas en base
         int nonExistentId = 0;
-        ProductDto productToUpdate = _mapper.Map<ProductDto>(_defaultProduct1);
+        ProductDetailDTO productToUpdate = _mapper.Map<ProductDetailDTO>(_defaultProduct1);
         // When : tentative de modification d'un produit qui n'existe pas
         IActionResult action = _productController.PutProduct(nonExistentId, productToUpdate).GetAwaiter().GetResult();
         
@@ -249,27 +250,27 @@ public class ProductControllerTest
         Assert.IsInstanceOfType(action, typeof(NotFoundResult));
     }
     
-    [TestCleanup]
-    public void Cleanup()
-    {
-        CleanupDatabase();
-        _context?.Dispose();
-    }
+    // [TestCleanup]
+    // public void Cleanup()
+    // {
+    //     CleanupDatabase();
+    //     _context?.Dispose();
+    // }
 
-    private void CleanupDatabase()
-    {
-        if (_context != null)
-        {
-            try
-            {
-                var allProducts = _context.Products.ToList();
-                _context.Products.RemoveRange(allProducts);
-                _context.SaveChanges();
-            }
-            catch (Exception ex)
-            {
-                System.Diagnostics.Debug.WriteLine($"Erreur lors du nettoyage : {ex.Message}");
-            }
-        }
-    }
+    // private void CleanupDatabase()
+    // {
+    //     if (_context != null)
+    //     {
+    //         try
+    //         {
+    //             var allProducts = _context.Products.ToList();
+    //             _context.Products.RemoveRange(allProducts);
+    //             _context.SaveChanges();
+    //         }
+    //         catch (Exception ex)
+    //         {
+    //             System.Diagnostics.Debug.WriteLine($"Erreur lors du nettoyage : {ex.Message}");
+    //         }
+    //     }
+    // }
 }
