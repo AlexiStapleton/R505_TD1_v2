@@ -11,30 +11,26 @@
 	<s:Boolean x:Key="/Default/Environment/UnitTesting/CreateUnitTestDialog/ShowAdvancedOptions/@EntryValue">True</s:Boolean>
 	<s:String x:Key="/Default/Environment/UnitTesting/CreateUnitTestDialog/TestProjectMapping/=29805894_002D11DC_002D434A_002D8AAB_002DDCE69F7E58BF/@EntryIndexedValue">EE129262-46DF-4C4B-A9CC-0479442BA727</s:String>
 	<s:String x:Key="/Default/Environment/UnitTesting/CreateUnitTestDialog/TestTemplateMapping/=MSTest/@EntryIndexedValue">d6790ab7-33c2-4425-b2c9-51480cd1a852</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=41087ecc_002Dc6d9_002D43ca_002Dbf1b_002D0197d7e06724/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="All tests from Solution" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
-  &lt;Solution /&gt;
-&lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=643cd9c3_002De97a_002D4836_002Da611_002D6662e699e1aa/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="ShouldAddTypeProduct" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=6b2c02df_002D5ae4_002D42dd_002D83f1_002Dd48df48f8857/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="ShouldGetProductByIdMock" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
   &lt;TestAncestor&gt;
-    &lt;TestId&gt;MSTest::EE129262-46DF-4C4B-A9CC-0479442BA727::net8.0::R505_TD1_v2.Tests.Controllers.TypeProductControllerTest.ShouldAddTypeProduct&lt;/TestId&gt;
-    &lt;TestId&gt;MSTest::EE129262-46DF-4C4B-A9CC-0479442BA727::net8.0::R505_TD1_v2.Tests.Controllers.BrandControllerTest.ShouldAddBrand&lt;/TestId&gt;
+    &lt;TestId&gt;MSTest::EE129262-46DF-4C4B-A9CC-0479442BA727::net8.0::R505_TD1_v2.Tests.Controllers.ProductControllerMockTest&lt;/TestId&gt;
   &lt;/TestAncestor&gt;
 &lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=822e80a5_002D1d15_002D472f_002Da817_002D618d0a6694a3/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="ShouldAddBrand" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
-  &lt;TestAncestor&gt;
-    &lt;TestId&gt;MSTest::EE129262-46DF-4C4B-A9CC-0479442BA727::net8.0::R505_TD1_v2.Tests.Controllers.BrandControllerTest.ShouldAddBrand&lt;/TestId&gt;
-  &lt;/TestAncestor&gt;
-&lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=b609c3ee_002D9b3c_002D447f_002Da822_002D6a95a9ca28c9/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="ShouldAddProduct" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
-  &lt;TestAncestor&gt;
-    &lt;TestId&gt;MSTest::EE129262-46DF-4C4B-A9CC-0479442BA727::net8.0::R505_TD1_v2.Tests.Controllers.ProductControllerTest.ShouldAddProduct&lt;/TestId&gt;
-  &lt;/TestAncestor&gt;
-&lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=c98349f0_002D6bee_002D4f6f_002Daab4_002D73155f517fd8/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="ShouldAddBrand #2" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
-  &lt;TestAncestor&gt;
-    &lt;TestId&gt;MSTest::EE129262-46DF-4C4B-A9CC-0479442BA727::net8.0::R505_TD1_v2.Tests.Controllers.BrandControllerTest.ShouldAddBrand&lt;/TestId&gt;
-  &lt;/TestAncestor&gt;
-&lt;/SessionState&gt;</s:String>
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	
 	
 	

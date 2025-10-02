@@ -22,7 +22,7 @@ namespace R505_TD1_v2.Controllers
         private readonly IDataRepository<Product> _productManager;
         private readonly ProductsdbContext _context;
 
-        public ProductController(IMapper mapper, IDataRepository<Product> manager, ProductsdbContext? dbContext = null)
+        public ProductController(IDataRepository<Product> manager, IMapper mapper,  ProductsdbContext? dbContext = null)
         {
             _mapper = mapper;
             _productManager = manager;
@@ -61,11 +61,9 @@ namespace R505_TD1_v2.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<ActionResult<ProductDetailDTO>> GetById(int id)
         {
-            var result = await  _context.Products
-                .Include(p => p.BrandNavigation)
-                .Include(p => p.TypeProductNavigation)
-                .FirstOrDefaultAsync(p => p.IdProduct == id);
-            return result == null ? NotFound() :  _mapper.Map<ProductDetailDTO>(result);
+            var result = await  _productManager.GetByIdAsync(id);
+            
+            return result.Value == null ? NotFound() :  _mapper.Map<ProductDetailDTO>(result);
         }
         
         // GET: api/Produits/id/{id}

@@ -10,10 +10,10 @@ namespace R505_TD1_v2.Controllers;
 [ApiController]
 public class BrandController : Controller
 {
-    private readonly BrandManager _brandManager;
+    private readonly IDataRepository<Brand> _brandManager;
     private readonly IMapper _mapper;
 
-    public BrandController(BrandManager manager, IMapper mapper)
+    public BrandController(IDataRepository<Brand> manager, IMapper mapper)
     {
         _brandManager = manager;
         _mapper = mapper;
@@ -32,7 +32,7 @@ public class BrandController : Controller
     public async Task<ActionResult<IEnumerable<BrandDTO?>>> GetAll()
     {
         IEnumerable<BrandDTO> actionResult = _mapper.Map<IEnumerable<BrandDTO>>(await _brandManager.GetAllAsync());
-        return new ActionResult<IEnumerable<BrandDTO>>(actionResult);
+        return new ActionResult<IEnumerable<BrandDTO?>>(actionResult);
     }
 
     // GET: api/Product/5
@@ -48,7 +48,7 @@ public class BrandController : Controller
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<BrandDetailDTO>> GetById(int id)
     {
-        ActionResult<Brand> result = await _brandManager.GetByIdWithProductsAsync(id);
+        ActionResult<Brand?> result = await _brandManager.GetByIdAsync(id);
         return result.Value != null ? _mapper.Map<BrandDetailDTO>(result.Value) : NotFound();
     }
     
@@ -121,12 +121,14 @@ public class BrandController : Controller
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<BrandDTO>> AddBrand(BrandDTO brandDto)
     {
+        Brand brand = _mapper.Map<Brand>(brandDto);
         if (!ModelState.IsValid)
         {
             return BadRequest(ModelState);
         }
-        await _brandManager.AddAsync(_mapper.Map<Brand>(brandDto));
-        return CreatedAtAction("GetById", new { id = brandDto.IdBrand }, brandDto);
+        await _brandManager.AddAsync(brand);
+        var result = _mapper.Map<BrandDTO>(brand);
+        return CreatedAtAction("GetById", new { id = brand.IdBrand }, result);
     }
 
     // DELETE: api/Product/5

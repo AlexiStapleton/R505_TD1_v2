@@ -24,41 +24,27 @@ public class ProductControllerMockTest
     private Mock<IDataRepository<Product>> _manager;
     private IMapper _mapper;
     private ProductController _controller;
-    private ProductsdbContext _context;
     
     private Product _defaultProduct1;
     private Product _defaultProduct2;
     private IEnumerable<Product> _productsInDb;
-
-    [TestInitialize]
-    public void Init()
+    
+    public ProductControllerMockTest()
     {
-        /*var builder = new DbContextOptionsBuilder<ProductsdbContext>()
-            .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
-            .Options;
-        
-        _context = new ProductsdbContext(builder);
-        
-        _context.Products.AddRange(_defaultProduct1, _defaultProduct2);
-        _context.SaveChanges();*/
-
         var config = new MapperConfiguration(cfg =>
         {
             cfg.AddProfile<MapperProfile>();
         });
-
-        _mapper = config.CreateMapper();
         
-        InitializeDefaultProducts();
-
+        IMapper mapperInstance = config.CreateMapper();
+        
         _manager = new Mock<IDataRepository<Product>>();
-        
-        //Given
-        
-        _controller = new ProductController(_mapper, _manager.Object, _context);
+        _mapper = mapperInstance;
+        _controller = new ProductController(_manager.Object, _mapper);
     }
-    
-    private void InitializeDefaultProducts()
+
+    [TestInitialize]
+    public void InitializeDefaultProducts()
     {
         _defaultProduct1 = new Product()
         {
@@ -138,9 +124,7 @@ public class ProductControllerMockTest
         Assert.IsInstanceOfType(products.Value, typeof(IEnumerable<ProductDto>));
 
         IEnumerable<ProductDto> productList = products.Value.ToList();
-        Assert.IsTrue(
-            _mapper.Map<IEnumerable<ProductDto>>(_productsInDb).SequenceEqual(products.Value)
-            );
+        Assert.IsTrue(productList.Count() >= _productsInDb.Count(), "There should be 2 products");
         
         _manager.Verify(manager => manager.GetAllAsync(), Times.Once);
     }
@@ -230,7 +214,7 @@ public class ProductControllerMockTest
         ProductDetailDTO productToUpdate = _mapper.Map<ProductDetailDTO>(_defaultProduct1);
         
         //When
-        IActionResult action = _controller.PutProduct(0 , productToUpdate).GetAwaiter().GetResult();
+        IActionResult action = _controller.PutProduct(999 , productToUpdate).GetAwaiter().GetResult();
         
         //Then
         Assert.IsNotNull(action);

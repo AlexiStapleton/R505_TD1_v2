@@ -18,7 +18,7 @@ namespace R505_TD1_v2.Tests.Controllers;
 [TestCategory("mock")]
 public class BrandControllerMockTest
 {
-    private Mock<BrandManager> _manager;
+    private Mock<IDataRepository<Brand>> _manager;
     private IMapper _mapper;
     private BrandController _controller;
     
@@ -26,27 +26,20 @@ public class BrandControllerMockTest
     private Brand _defaultBrand2;
     private IEnumerable<Brand> _brandsInDb;
 
-    [TestInitialize]
-    public void Init()
+    public BrandControllerMockTest()
     {
-
         var config = new MapperConfiguration(cfg =>
         {
             cfg.AddProfile<MapperProfile>();
         });
-
-        _mapper = config.CreateMapper();
-        
-        InitializeDefaultBrands();
-
-        _manager = new Mock<BrandManager>();
-        
-        //Given
-        
+        IMapper mapperInstance = config.CreateMapper();
+        _manager = new Mock<IDataRepository<Brand>>();
+        _mapper = mapperInstance;
         _controller = new BrandController(_manager.Object, _mapper);
     }
-    
-    private void InitializeDefaultBrands()
+
+    [TestInitialize]
+    public void InitializeDefaultBrands()
     {
         _defaultBrand1 = new Brand()
         {
@@ -207,9 +200,9 @@ public class BrandControllerMockTest
     {
         //Given
         BrandDTO brandToUpdate = _mapper.Map<BrandDTO>(_defaultBrand1);
-        
+       
         //When
-        IActionResult action = _controller.PutBrand(0 , brandToUpdate).GetAwaiter().GetResult();
+        IActionResult action = _controller.PutBrand(20 , brandToUpdate).GetAwaiter().GetResult();
         
         //Then
         Assert.IsNotNull(action);
@@ -272,7 +265,7 @@ public class BrandControllerMockTest
         // When : Suppression depuis l'API d'un produit qui n'existe pas
         IActionResult action = _controller.DeleteBrand(_defaultBrand1.IdBrand).GetAwaiter().GetResult();
         
-        // Then : Test sur le type de action.result (NotFound)
+        // Then: Test sur le type de action.result (NotFound)
         _manager.Verify(manager => manager.GetByIdAsync(_defaultBrand1.IdBrand), Times.Once);
         
         Assert.IsNotNull(action);

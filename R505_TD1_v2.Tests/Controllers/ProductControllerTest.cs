@@ -32,7 +32,6 @@ public class ProductControllerTest
     {
         var builder = new DbContextOptionsBuilder<ProductsdbContext>()
             .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString());
-            //.UseNpgsql("Server=localhost;Port=5432;Database=produitdb;Username=postgres;Password=postgres");
         _context = new ProductsdbContext(builder.Options);
 
         var config = new MapperConfiguration(cfg =>
@@ -42,12 +41,11 @@ public class ProductControllerTest
         
         _mapper = config.CreateMapper();
         
-        //CleanupDatabase();
 
         InitializeDefaultProducts();
         
-        var manager = new CRUDManager<Product>(_context);
-        _productController = new ProductController(_mapper, manager, _context);
+        var manager = new ProductManager(_context);
+        _productController = new ProductController(manager, _mapper, _context);
         
     }
     

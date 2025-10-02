@@ -27,12 +27,10 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<ProductsdbContext>();
-builder.Services.AddScoped<IDataRepository<Product>, CRUDManager<Product>>();
-builder.Services.AddScoped<IDataRepository<Brand>, CRUDManager<Brand>>();
-builder.Services.AddScoped<IDataRepository<TypeProduct>, CRUDManager<TypeProduct>>();
+builder.Services.AddScoped<IDataRepository<Product>, ProductManager>();
+builder.Services.AddScoped<IDataRepository<Brand>, BrandManager>();
+builder.Services.AddScoped<IDataRepository<TypeProduct>, TypeProductManager>();
 
-builder.Services.AddScoped<TypeProductManager>();
-builder.Services.AddScoped<BrandManager>();
 builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 
 var app = builder.Build();

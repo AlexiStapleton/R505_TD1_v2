@@ -26,14 +26,24 @@ public class ProductsViewModel
         Products = await _webService.GetAllAsync();
     }
     [Inject] IJSRuntime JS { get; set; } = null!;
-    public async Task DeleteProductAsync(int id)
+    public async Task<bool> DeleteProductAsync(int id)
     {
-        bool confirmed = await JS.InvokeAsync<bool>("confirm", $"Voulez-vous vraiment supprimer le produit {id} ?");
-        if (!confirmed)
+        try
         {
             await _webService.DeleteAsync(id);
-            
+
+            if (ProductGet?.IdProduct == null)
+            {
+                ProductGet = null;
+            }
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            //ErrorMessage = $"Erreur lors de la suppression : {ex.Message}";
+            return false;
         }
     }
-    
+
 }

@@ -125,12 +125,14 @@ public class TypeProductController : Controller
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<TypeProductDto>> AddTypeProduct(TypeProductDto typeProductDto)
     {
+        TypeProduct typeProduct = _mapper.Map<TypeProduct>(typeProductDto);
         if (!ModelState.IsValid)
         {
             return BadRequest(ModelState);
         }
-        _typeProductManager.AddAsync(_mapper.Map<TypeProduct>(typeProductDto));
-        return CreatedAtAction("GetBrand", new { id = typeProductDto.IdTypeProduct }, typeProductDto);
+        await _typeProductManager.AddAsync(typeProduct);
+        var result = _mapper.Map<TypeProductDto>(typeProduct);
+        return CreatedAtAction("GetBrand", new { id = typeProduct.IdTypeProduct }, result);
     }
 
     // DELETE: api/Product/5

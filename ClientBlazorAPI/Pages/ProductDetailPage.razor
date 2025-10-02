@@ -27,4 +27,15 @@ else
     {
         await ViewModel.GetProductsAsync(Id);
     }
+    
+    private async Task HandleDeleteAsync(int productId)
+    {
+        // bool confirmed = await JS.InvokeAsync<bool>("confirm", 
+        //     $"Voulez-vous vraiment supprimer le produit '{ViewModel.ProductGet?.Name}' ?");
+        //
+        // if (confirmed)
+        // {
+        //     await
+        // }
+    }
 }

@@ -13,7 +13,7 @@ public class MapperProfile : Profile
             .ForMember(dest => dest.TypeProduct, 
                 opt => opt.MapFrom(src => src.TypeProductNavigation != null ? src.TypeProductNavigation.Name : null))
             .ForMember(dest => dest.Brand, 
-                opt => opt.MapFrom(src => src.BrandNavigation != null ? src.BrandNavigation.Name : null));
+                opt => opt.MapFrom(src => src.BrandNavigation != null ? src.BrandNavigation.Name : null)).ReverseMap();
 
         // Product -> ProductDetailDTO
         CreateMap<Product, ProductDetailDTO>()
@@ -24,7 +24,7 @@ public class MapperProfile : Profile
             .ForMember(dest => dest.Namephoto, 
                 opt => opt.MapFrom(src => src.NamePhoto))
             .ForMember(dest => dest.Uriphoto, 
-                opt => opt.MapFrom(src => src.UriPhoto));
+                opt => opt.MapFrom(src => src.UriPhoto)).ReverseMap();
 
         // ProductDetailDTO -> Product
         CreateMap<ProductDetailDTO, Product>()
@@ -55,13 +55,13 @@ public class MapperProfile : Profile
             .ForMember(dest => dest.ProductCount,
                 opt => opt.MapFrom(src => src.Products.Count))
             .ForMember(dest => dest.Products,
-                opt => opt.MapFrom(src => src.Products));
+                opt => opt.MapFrom(src => src.Products)).ReverseMap();
         CreateMap<TypeProduct, TypeProductDto>().ReverseMap();
         CreateMap<TypeProduct, TypeProductDetailDto>()
             .ForMember(dest => dest.ProductsCount, 
                 opt => opt.MapFrom(src => src.Products.Count))
             .ForMember(dest => dest.Products, 
-                opt => opt.MapFrom(src => src.Products));
+                opt => opt.MapFrom(src => src.Products)).ReverseMap();
     }
     
 }

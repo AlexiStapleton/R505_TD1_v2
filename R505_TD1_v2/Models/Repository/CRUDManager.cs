@@ -4,12 +4,12 @@ using R505_TD1_v2.Models.EntityFramework;
 
 namespace R505_TD1_v2.Models.Repository;
 
-public class CRUDManager<TEntity> : IDataRepository<TEntity> where TEntity : class, IHasName
+public abstract class CRUDManager<TEntity> : IDataRepository<TEntity> where TEntity : class, IHasName
 {
-    private readonly ProductsdbContext _context;
+    protected readonly ProductsdbContext _context;
     private readonly DbSet<TEntity> _dbSet;
     
-    public CRUDManager(ProductsdbContext context)
+    protected CRUDManager(ProductsdbContext context)
     {
         _context = context;
         _dbSet = context.Set<TEntity>();
@@ -19,7 +19,7 @@ public class CRUDManager<TEntity> : IDataRepository<TEntity> where TEntity : cla
         return await _dbSet.ToListAsync();
     }
 
-    public async Task<ActionResult<TEntity?>> GetByIdAsync(int id)
+    public virtual async Task<ActionResult<TEntity?>> GetByIdAsync(int id)
     {
         return await _dbSet.FindAsync(id);
     }
@@ -49,5 +49,10 @@ public class CRUDManager<TEntity> : IDataRepository<TEntity> where TEntity : cla
         }
         _dbSet.Remove(entity);
         await _context.SaveChangesAsync();
+    }
+
+    public virtual async Task<IEnumerable<TEntity>> Filter(string str)
+    {
+        throw new NotImplementedException();
     }
 }
