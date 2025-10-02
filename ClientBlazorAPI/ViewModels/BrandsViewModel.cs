@@ -3,9 +3,13 @@ using ClientBlazorAPI.Services;
 
 namespace ClientBlazorAPI.ViewModels;
 
-public class BrandsViewModel
+public class BrandsViewModel : GenericViewModel<Brand>
 {
-    private WebService<Brand> _webService;
+    public BrandsViewModel(WebService<Brand> webService) : base(webService){}
+    
+    public Brand? BrandGet => CurrentEntity;
+    public List<Brand>? Brands => Entities;
+    /*private WebService<Brand> _webService;
     
     public List<Brand>? Brands { get; private set; }
     public Brand? BrandGet { get; private set; }
@@ -53,6 +57,7 @@ public class BrandsViewModel
             IsLoading = false;
         }
     }
+    */
     
     
 }

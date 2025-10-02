@@ -64,9 +64,11 @@
                 <span class="spinner-border spinner-border-sm me-2"></span>
             }
             Ajouter
+            
         </button>
-        <button type="button" class="btn btn-secondary ms-2" @onclick="Cancel">
-            Annuler
+        <button type="button" class="btn btn-secondary ms-2">
+            <a href="/products" class="text-decoration-none">Annuler</a>
+            
         </button>
     </div>
 </EditForm>
@@ -76,23 +78,18 @@
 
     protected override async Task OnInitializedAsync()
     {
-        await ViewModel.GetProductsAsync(Id);
-        await BrandsViewModel.LoadBrandsAsync();
-        await TypeProductsViewModel.LoadsTypeProductsAsync();
+        await ViewModel.GetByIdAsync(Id);
+        await BrandsViewModel.LoadAllAsync();
+        await TypeProductsViewModel.LoadAllAsync();
     }
     
     private async Task HandleSubmit()
     {
-        bool success = await ViewModel.UpdateProductAsync(ViewModel.ProductGet);
+        bool success = await ViewModel.UpdateAsync(ViewModel.ProductGet);
         
         if (success)
         {
             Navigation.NavigateTo("/products");
         }
-    }
-    
-    private void Cancel()
-    {
-        Navigation.NavigateTo("/products");
     }
 }

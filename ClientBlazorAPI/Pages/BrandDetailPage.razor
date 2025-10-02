@@ -2,6 +2,9 @@
 @using ClientBlazorAPI.Models
 @using ClientBlazorAPI.ViewModels
 @inject BrandsViewModel ViewModel
+
+@inject NavigationManager Navigation
+@inject IJSRuntime JSRuntime
 <h3>Détail de la marque</h3>
 @if (ViewModel.BrandGet == null)
 {
@@ -19,6 +22,21 @@ else
                     <li>@product.Name</li>
                 </a>
             }
+            <div class="mt-3">
+                <button class="btn btn-danger" @onclick="() => HandleDeleteAsync(brand.IdBrand)" disabled="@ViewModel.IsLoading">
+                    @if (ViewModel.IsLoading)
+                    {
+                        <span class="spinner-border spinner-border-sm me-2"></span>
+                    }
+                    Supprimer
+                </button>
+                <button class="btn btn-secondary ms-2">
+                    <a href="/brands">
+                        <span class="bi bi-arrow-left"></span>
+                        Retour
+                    </a>
+                </button>
+            </div>
         </div>
     </div>
 }
@@ -27,7 +45,27 @@ else
     [Parameter] public int Id { get; set; }
     protected override async Task OnInitializedAsync()
     {
-        await ViewModel.GetBrandAsync(Id);
+        await ViewModel.GetByIdAsync(Id);
     }
-
+    private async Task HandleDeleteAsync(int productId)
+    {
+        bool confirmed = await JSRuntime.InvokeAsync<bool>("confirm", 
+            $"Voulez-vous vraiment supprimer le produit '{ViewModel.BrandGet?.Name}' ?");
+        
+        if (confirmed)
+        {
+            bool success = await ViewModel.DeleteAsync(productId);
+            
+            if (success)
+            {
+                // Rediriger vers la liste des produits après suppression
+                Navigation.NavigateTo("/brands");
+            }
+            else
+            {
+                // L'erreur sera affichée via ViewModel.ErrorMessage
+                StateHasChanged();
+            }
+        }
+    }
 }

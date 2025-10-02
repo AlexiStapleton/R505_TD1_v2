@@ -27,18 +27,24 @@ else
 }
 <AddBrandModal 
     IsVisible="@showBrandModal" 
+    OnBrandAdded="OnBrandAdded" 
     OnCancel="HideBrandModal" />
 @code {
     private bool showBrandModal = false;
     
     protected override async Task OnInitializedAsync()
     {
-        await ViewModel.LoadBrandsAsync();
+        await ViewModel.LoadAllAsync();
     }
     
     private void ShowAddBrandModal() => showBrandModal = true;
     private void HideBrandModal() => showBrandModal = false;
     
+    
+    private async Task OnBrandAdded()
+    {
+        HideBrandModal();
+    }
     // private void ShowAddTypeModal() => showTypeModal = true;
     // private void HideTypeModal() => showTypeModal = false;
 }

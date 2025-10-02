@@ -3,9 +3,13 @@ using ClientBlazorAPI.Services;
 
 namespace ClientBlazorAPI.ViewModels;
 
-public class TypeProductsViewModel
+public class TypeProductsViewModel : GenericViewModel<TypeProduct>
 {
-    private WebService<TypeProduct> _webService;
+    public TypeProductsViewModel(WebService<TypeProduct> webService) : base(webService){}
+    
+    public TypeProduct? TypeProductGet => CurrentEntity;
+    public List<TypeProduct>? TypeProducts => Entities;
+    /*private WebService<TypeProduct> _webService;
     
     public TypeProductsViewModel(WebService<TypeProduct> webService)
     {
@@ -16,5 +20,5 @@ public class TypeProductsViewModel
     public async Task LoadsTypeProductsAsync()
     {
         TypeProducts = await _webService.GetAllAsync();
-    }
+    }*/
 }

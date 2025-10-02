@@ -10,7 +10,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Ajouter une marque</h5>
-                    <button type="button" class="btn-close" @onclick="Cancel"></button>
+                    <button type="button" class="btn-close" onclick="@IsVisible = false"></button>
                 </div>
                 <EditForm Model="@_brand" OnValidSubmit="HandleSubmit">
                     <div class="modal-body">
@@ -21,7 +21,7 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" @onclick="Cancel">Annuler</button>
+                        <button type="button" class="btn btn-secondary" onclick="@IsVisible = false" >Annuler</button>
                         <button type="submit" class="btn btn-primary">
                             @* @if (isLoading) *@
                             @* { *@
@@ -38,24 +38,19 @@
 
 @code {
     [Parameter] public bool IsVisible { get; set; }
+    [Parameter] public EventCallback<Brand> OnBrandAdded { get; set; }
     [Parameter] public EventCallback OnCancel { get; set; }
 
     private Brand _brand = new Brand();
 
     private async Task HandleSubmit()
     {
-        bool success = await BrandViewModel.AddBrandAsync(_brand);
+        bool success = await BrandViewModel.CreateAsync(_brand);
 
         if (success)
         {
-            IsVisible = false;
-            Navigation.NavigateTo("/brands");
+            await OnBrandAdded.InvokeAsync();
         }
     }
     
-    
-    private async Task Cancel()
-    {
-        await OnCancel.InvokeAsync();
-    }
 }

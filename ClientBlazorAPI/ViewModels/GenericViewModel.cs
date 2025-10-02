@@ -52,7 +52,7 @@ public abstract class GenericViewModel<TEntity>  where TEntity : class
         }
     }
 
-    public virtual async Task<bool> CreateAsync(TEntity entity)
+    public async Task<bool> CreateAsync(TEntity entity)
     {
         try
         {
@@ -67,12 +67,12 @@ public abstract class GenericViewModel<TEntity>  where TEntity : class
                 Entities.Add(createdEntity);
             }
             
-            return true;
+            return (true);
         }
         catch (Exception ex)
         {
             ErrorMessage = $"Erreur lors de la création : {ex.Message}";
-            return false;
+            return (false);
         }
         finally
         {

@@ -1,13 +1,34 @@
 using ClientBlazorAPI.Models;
 using ClientBlazorAPI.Services;
 using Microsoft.AspNetCore.Components;
+using Microsoft.EntityFrameworkCore.Query.Internal;
 using Microsoft.JSInterop;
 
 namespace ClientBlazorAPI.ViewModels;
 
-public class ProductsViewModel
+public class ProductsViewModel : GenericViewModel<Product>
 {
-    private readonly WebService<Product> _webService;
+    
+    public ProductsViewModel(WebService<Product> webService) : base(webService)
+    {
+    }
+    
+    public Product? ProductGet => CurrentEntity;
+    public List<Product>? Products => Entities;
+    
+    public async Task<List<Product>> GetProductsByBrandAsync(int brandId)
+    {
+        await LoadAllAsync();
+        return Products?.Where(p => p.IdBrand == brandId).ToList() ?? new List<Product>();
+    }
+
+    // Méthode spécifique : rechercher des produits par type
+    public async Task<List<Product>> GetProductsByTypeAsync(int typeId)
+    {
+        await LoadAllAsync();
+        return Products?.Where(p => p.IdTypeProduct == typeId).ToList() ?? new List<Product>();
+    }
+    /*private readonly WebService<Product> _webService;
     
     public ProductsViewModel(WebService<Product> webService)
     {
@@ -152,6 +173,7 @@ public class ProductsViewModel
             IsLoading = false;
         }
     }
+    */
 
     
 }

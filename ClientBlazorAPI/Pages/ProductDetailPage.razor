@@ -59,7 +59,7 @@ else
 
     protected override async Task OnInitializedAsync()
     {
-        await ViewModel.GetProductsAsync(Id);
+        await ViewModel.GetByIdAsync(Id);
     }
 
     private async Task HandleDeleteAsync(int productId)
@@ -69,7 +69,7 @@ else
         
         if (confirmed)
         {
-            bool success = await ViewModel.DeleteProductAsync(productId);
+            bool success = await ViewModel.DeleteAsync(productId);
             
             if (success)
             {
