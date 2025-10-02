@@ -2,30 +2,63 @@
 @using ClientBlazorAPI.Models
 @using ClientBlazorAPI.Services
 @using ClientBlazorAPI.ViewModels
+@using Microsoft.EntityFrameworkCore.Metadata.Internal
+@inject NavigationManager Navigation
 @inject ProductsViewModel ViewModel
 
 <h3>Produits</h3>
 
-@if (ViewModel.Products == null)
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3>Produits</h3>
+    <button class="btn btn-primary" @onclick="NavigateToAdd">
+        <i class="bi bi-plus-circle"></i> Ajouter un produit
+    </button>
+</div>
+
+@if (!string.IsNullOrEmpty(ViewModel.ErrorMessage))
+{
+    <div class="alert alert-danger">
+        @ViewModel.ErrorMessage
+    </div>
+}
+
+@if (ViewModel.IsLoading)
 {
     <p><em>Chargement...</em></p>
 }
+else if (ViewModel.Products == null || !ViewModel.Products.Any())
+{
+    <div class="alert alert-info">
+        Aucun produit trouvé.
+    </div>
+}
 else
 {
-    List<Product> products = ViewModel.Products;
-    <ul>
-        @foreach (var product in products)
+    <div class="list-group">
+        @foreach (var product in ViewModel.Products)
         {
-            <a href="ProductDetail/@product.IdProduct">
-                <li>@product.Name - @product.Brand - @product.TypeProduct</li>
+            <a href="ProductDetail/@product.IdProduct" class="list-group-item list-group-item-action">
+                <div class="d-flex w-100 justify-content-between">
+                    <h5 class="mb-1">@product.Name</h5>
+                    <small>Stock: @product.ReelStock</small>
+                </div>
+                <p class="mb-1">
+                    <span class="badge bg-secondary me-2">@product.Brand</span>
+                    <span class="badge bg-info">@product.TypeProduct</span>
+                </p>
             </a>
         }
-    </ul>
+    </div>
 }
 
 @code {
     protected override async Task OnInitializedAsync()
     {
         await ViewModel.LoadProductsAsync();
+    }
+    
+    private void NavigateToAdd()
+    {
+        Navigation.NavigateTo("/products/add");
     }
 }

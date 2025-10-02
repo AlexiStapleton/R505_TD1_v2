@@ -19,7 +19,7 @@ public class BrandsViewModel
     {
         BrandGet = await _webService.GetByIdAsync(id);
     }
-    public async Task LoadBrandsAsymc()
+    public async Task LoadBrandsAsync()
     {
         Brands = await _webService.GetAllAsync();
     }

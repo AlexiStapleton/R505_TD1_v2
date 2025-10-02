@@ -24,9 +24,11 @@ public class WebService<TEntity> : IService<TEntity> where TEntity : class
         return await _client.GetFromJsonAsync<TEntity?>($"{_endpoint}/{id}");
     }
 
-    public async Task AddAsync(TEntity entity)
+    public async Task<TEntity> AddAsync(TEntity entity)
     {
-        await _client.PostAsJsonAsync<TEntity>($"{_endpoint}", entity);
+        var response = await _client.PostAsJsonAsync($"{_endpoint}", entity);
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadFromJsonAsync<TEntity>();
     }
 
     public async Task UpdateAsync(TEntity updatedEntity)

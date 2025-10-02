@@ -87,6 +87,71 @@ public class ProductsViewModel
             IsLoading = false;
         }
     }
+    public async Task<bool> CreateProductAsync(Product product)
+    {
+        try
+        {
+            IsLoading = true;
+            ErrorMessage = null;
+            
+            var createdProduct =  await _webService.AddAsync(product);
+            
+            // Ajouter à la liste locale si elle existe
+            if (Products != null && createdProduct != null)
+            {
+                Products.Add(createdProduct);
+            }
+            
+            return true;
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = $"Erreur lors de la création : {ex.Message}";
+            return false;
+        }
+        finally
+        {
+            IsLoading = false;
+        }
+    }
+
+    public async Task<bool> UpdateProductAsync(Product product)
+    {
+        try
+        {
+            IsLoading = true;
+            ErrorMessage = null;
+            
+            await _webService.UpdateAsync(product);
+            
+            // Mettre à jour dans la liste locale si elle existe
+            if (Products != null)
+            {
+                var index = Products.FindIndex(p => p.IdProduct == product.IdProduct);
+                if (index >= 0)
+                {
+                    Products[index] = product;
+                }
+            }
+            
+            // Mettre à jour le produit actuel si c'est celui-ci
+            if (ProductGet?.IdProduct == product.IdProduct)
+            {
+                ProductGet = product;
+            }
+            
+            return true;
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = $"Erreur lors de la mise à jour : {ex.Message}";
+            return false;
+        }
+        finally
+        {
+            IsLoading = false;
+        }
+    }
 
     
 }
