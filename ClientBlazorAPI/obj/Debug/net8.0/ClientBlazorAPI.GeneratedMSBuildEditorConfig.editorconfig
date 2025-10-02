@@ -34,6 +34,10 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRkUHJvZHVjdFBhZ2UucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
+[/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/Pages/AddTypeProductModal.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQWRkVHlwZVByb2R1Y3RNb2RhbC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
 [/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/Pages/BrandDetailPage.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQnJhbmREZXRhaWxQYWdlLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
@@ -56,6 +60,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/Pages/ProductsPage.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXMvUHJvZHVjdHNQYWdlLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/Pages/TypeProductDetailPage.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvVHlwZVByb2R1Y3REZXRhaWxQYWdlLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
 [/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/Pages/TypeProductsPage.razor]

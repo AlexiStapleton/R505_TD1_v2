@@ -1,7 +1,12 @@
 @page "/typeproducts"
+@using ClientBlazorAPI.Models
 @using ClientBlazorAPI.ViewModels
 @inject TypeProductsViewModel viewModel
 <h3>TypeProductsPage</h3>
+
+<button type="button" class="btn btn-outline-primary" @onclick="ShowAddTypeProductModal">
+    <i class="bi bi-plus"></i> Nouveau
+</button>
 
 @if (viewModel.TypeProducts == null)
 {
@@ -12,14 +17,32 @@ else
     <ul>
         @foreach (var typeProduct in viewModel.TypeProducts)
         {
-            <li>@typeProduct.Name</li>
+            <a href="/typeproductdetail/@typeProduct.IdTypeProduct">
+                <li>@typeProduct.Name</li>
+            </a>
         }
     </ul>
 }
+<AddTypeProductModal 
+    IsVisible="@showTypeProductModal" 
+    OnTypeProductAdded="OnTypeProductAdded" 
+    OnCancel="HideTypeProductModal" />
 @code {
+    private bool showTypeProductModal = false;
+
     protected override async Task OnInitializedAsync()
     {
         await viewModel.LoadAllAsync();
     }
 
+    private void ShowAddTypeProductModal() => showTypeProductModal = true;
+    private void HideTypeProductModal() => showTypeProductModal = false;
+
+    private async Task OnTypeProductAdded()
+    {
+        await viewModel.LoadAllAsync(); // ⬅️ AJOUTEZ CETTE LIGNE
+        HideTypeProductModal();
+        StateHasChanged();
+        await viewModel.LoadAllAsync(); // ⬅️ AJOUTEZ CETTE LIGNE AUSSI
+    }
 }

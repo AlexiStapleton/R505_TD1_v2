@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ClientBlazorAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3ca5210622ba405a9020eac1e99e2cfe24f350ea")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c6c8344cf6a1b021a9a3ff69455b2dbe22e1c6bc")]
 [assembly: System.Reflection.AssemblyProductAttribute("ClientBlazorAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ClientBlazorAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
