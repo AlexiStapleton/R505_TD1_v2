@@ -10,10 +10,10 @@ namespace R505_TD1_v2.Controllers;
 [ApiController]
 public class TypeProductController : Controller
 {
-    private readonly TypeProductManager _typeProductManager;
+    private readonly IDataRepository<TypeProduct> _typeProductManager;
     private readonly IMapper _mapper;
 
-    public TypeProductController(TypeProductManager manager, IMapper mapper)
+    public TypeProductController(IDataRepository<TypeProduct> manager, IMapper mapper)
     {
         _typeProductManager = manager;
         _mapper = mapper;
@@ -48,7 +48,7 @@ public class TypeProductController : Controller
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<TypeProductDetailDto>> GetById(int id)
     {
-        ActionResult<TypeProduct> result = await _typeProductManager.GetByIdWithProductsAsync(id);
+        ActionResult<TypeProduct> result = await _typeProductManager.GetByIdAsync(id);
         if (result.Value == null)
         {
             return NotFound();

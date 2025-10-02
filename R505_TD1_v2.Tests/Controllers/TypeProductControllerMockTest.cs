@@ -18,7 +18,7 @@ namespace R505_TD1_v2.Tests.Controllers;
 [TestCategory("mock")]
 public class TypeProductControllerMockTest
 {
-    private Mock<TypeProductManager> _manager;
+    private Mock<IDataRepository<TypeProduct>> _manager;
     private IMapper _mapper;
     private TypeProductController _controller;
     
@@ -26,27 +26,20 @@ public class TypeProductControllerMockTest
     private TypeProduct _defaultTypeProduct2;
     private IEnumerable<TypeProduct> _brandsInDb;
 
-    [TestInitialize]
-    public void Init()
+    public TypeProductControllerMockTest()
     {
-
         var config = new MapperConfiguration(cfg =>
         {
             cfg.AddProfile<MapperProfile>();
         });
-
-        _mapper = config.CreateMapper();
-        
-        InitializeDefaultTypeProducts();
-
-        _manager = new Mock<TypeProductManager>();
-        
-        //Given
-        
+        IMapper mapperInstance = config.CreateMapper();
+        _manager = new Mock<IDataRepository<TypeProduct>>();
+        _mapper = mapperInstance;
         _controller = new TypeProductController(_manager.Object, _mapper);
     }
     
-    private void InitializeDefaultTypeProducts()
+    [TestInitialize]
+    public void InitializeDefaultTypeProducts()
     {
         _defaultTypeProduct1 = new TypeProduct()
         {
@@ -209,7 +202,7 @@ public class TypeProductControllerMockTest
         TypeProductDto brandToUpdate = _mapper.Map<TypeProductDto>(_defaultTypeProduct1);
         
         //When
-        IActionResult action = _controller.PutTypeProduct(0 , brandToUpdate).GetAwaiter().GetResult();
+        IActionResult action = _controller.PutTypeProduct(999 , brandToUpdate).GetAwaiter().GetResult();
         
         //Then
         Assert.IsNotNull(action);

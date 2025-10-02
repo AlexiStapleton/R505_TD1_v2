@@ -16,34 +16,77 @@ public class ProductsViewModel
     
     public Product? ProductGet { get; private set; }
     public List<Product>? Products { get; private set; }
+    public bool IsLoading { get; private set; }
+    public string? ErrorMessage { get; private set; }
 
     public async Task GetProductsAsync(int id)
     {
-        ProductGet = await _webService.GetByIdAsync(id);
+        try
+        {
+            IsLoading = true;
+            ErrorMessage = null;
+            ProductGet = await _webService.GetByIdAsync(id);
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = $"Erreur lors du chargement du produit : {ex.Message}";
+        }
+        finally
+        {
+            IsLoading = false;
+        }
     }
+    
     public async Task LoadProductsAsync()
     {
-        Products = await _webService.GetAllAsync();
+        try
+        {
+            IsLoading = true;
+            ErrorMessage = null;
+            Products = await _webService.GetAllAsync();
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = $"Erreur lors du chargement des produits : {ex.Message}";
+        }
+        finally
+        {
+            IsLoading = false;
+        }
     }
-    [Inject] IJSRuntime JS { get; set; } = null!;
+
     public async Task<bool> DeleteProductAsync(int id)
     {
         try
         {
+            IsLoading = true;
+            ErrorMessage = null;
             await _webService.DeleteAsync(id);
-
-            if (ProductGet?.IdProduct == null)
+            
+            // Supprimer de la liste locale si elle existe
+            if (Products != null)
+            {
+                Products.RemoveAll(p => p.IdProduct == id);
+            }
+            
+            // Supprimer le produit actuel si c'est celui-ci
+            if (ProductGet?.IdProduct == id)
             {
                 ProductGet = null;
             }
-
+            
             return true;
         }
         catch (Exception ex)
         {
-            //ErrorMessage = $"Erreur lors de la suppression : {ex.Message}";
+            ErrorMessage = $"Erreur lors de la suppression : {ex.Message}";
             return false;
+        }
+        finally
+        {
+            IsLoading = false;
         }
     }
 
+    
 }

@@ -6,14 +6,10 @@ namespace R505_TD1_v2.Models.Repository;
 
 public class TypeProductManager : CRUDManager<TypeProduct>
 {
-    private readonly ProductsdbContext _context;
     
-    public TypeProductManager(ProductsdbContext context) : base(context)
-    {
-        _context = context;
-    }
+    public TypeProductManager(ProductsdbContext context) : base(context){}
     
-    public async Task<ActionResult<TypeProduct?>> GetByIdWithProductsAsync(int id)
+    public async override Task<ActionResult<TypeProduct?>> GetByIdAsync(int id)
     {
         var entity = await _context.TypeProducts
             .Include(t => t.Products)

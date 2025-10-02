@@ -41,10 +41,13 @@ namespace R505_TD1_v2.Controllers
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         public async Task<ActionResult<IEnumerable<ProductDto>>> GetAll()
         {
-            IEnumerable<Product> result =  await _context.Products
-                .Include(p => p.BrandNavigation)
-                .Include(p => p.TypeProductNavigation)
-                .ToListAsync();//_mapper.Map<IEnumerable<ProductDto>>(await _productManager.GetAllAsync());
+            IEnumerable<Product> result =  await _productManager.GetAllAsync();
+
+            if (result.Count() == 0)
+            {
+                return NoContent();
+            }
+            
             return new ActionResult<IEnumerable<ProductDto>>(_mapper.Map<IEnumerable<ProductDto>>(result));
         }
 
@@ -63,7 +66,11 @@ namespace R505_TD1_v2.Controllers
         {
             var result = await  _productManager.GetByIdAsync(id);
             
-            return result.Value == null ? NotFound() :  _mapper.Map<ProductDetailDTO>(result);
+            if (result.Value == null)
+            {
+                return NotFound();
+            }
+            return _mapper.Map<ProductDetailDTO>(result.Value);
         }
         
         // GET: api/Produits/id/{id}

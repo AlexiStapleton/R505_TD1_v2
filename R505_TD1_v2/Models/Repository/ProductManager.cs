@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using NuGet.Protocol.Plugins;
@@ -17,6 +19,16 @@ public class ProductManager : CRUDManager<Product>
             .FirstOrDefaultAsync(p => p.IdProduct == id);
 
         if (entity == null) return new NotFoundResult();
+        
+        return entity;
+    }
+
+    public async override Task<IEnumerable<Product>> GetAllAsync()
+    {
+        var entity = await _context.Products
+            .Include(p => p.BrandNavigation)
+            .Include(p => p.TypeProductNavigation)
+            .ToListAsync();
         
         return entity;
     }

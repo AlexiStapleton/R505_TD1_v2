@@ -1,11 +1,26 @@
 @page "/ProductDetail/{Id:int}"
 @using ClientBlazorAPI.Models
 @using ClientBlazorAPI.ViewModels
+
+@inject NavigationManager Navigation
+@inject IJSRuntime JSRuntime
 @inject ProductsViewModel ViewModel
 <h3>Détail du produit</h3>
-@if (ViewModel.ProductGet == null)
+
+@if (!string.IsNullOrEmpty(ViewModel.ErrorMessage))
+{
+    <div class="alert alert-danger">
+        @ViewModel.ErrorMessage
+    </div>
+}
+
+@if (ViewModel.IsLoading)
 {
     <p><em>Chargement...</em></p>
+}
+else if (ViewModel.ProductGet == null)
+{
+    <p><em>Produit non trouvé</em></p>
 }
 else
 {
@@ -17,25 +32,53 @@ else
             <p>@product.DescriptionProduct</p>
             <p><b>Marque :</b> @product.Brand</p>
             <p><b>Type :</b> @product.TypeProduct</p>
-            <button onclick="() => @ViewModel.DeleteProductAsync(product.IdProduct)">Supprimer</button>
+            <div class="mt-3">
+                <button class="btn btn-danger" @onclick="() => HandleDeleteAsync(product.IdProduct)" disabled="@ViewModel.IsLoading">
+                    @if (ViewModel.IsLoading)
+                    {
+                        <span class="spinner-border spinner-border-sm me-2"></span>
+                    }
+                    Supprimer
+                </button>
+                <button class="btn btn-secondary ms-2" @onclick="GoBack">
+                    Retour
+                </button>
+            </div>
         </div>
     </div>
 }
 @code {
     [Parameter] public int Id { get; set; }
+
     protected override async Task OnInitializedAsync()
     {
         await ViewModel.GetProductsAsync(Id);
     }
-    
+
     private async Task HandleDeleteAsync(int productId)
     {
-        // bool confirmed = await JS.InvokeAsync<bool>("confirm", 
-        //     $"Voulez-vous vraiment supprimer le produit '{ViewModel.ProductGet?.Name}' ?");
-        //
-        // if (confirmed)
-        // {
-        //     await
-        // }
+        bool confirmed = await JSRuntime.InvokeAsync<bool>("confirm", 
+            $"Voulez-vous vraiment supprimer le produit '{ViewModel.ProductGet?.Name}' ?");
+        
+        if (confirmed)
+        {
+            bool success = await ViewModel.DeleteProductAsync(productId);
+            
+            if (success)
+            {
+                // Rediriger vers la liste des produits après suppression
+                Navigation.NavigateTo("/products");
+            }
+            else
+            {
+                // L'erreur sera affichée via ViewModel.ErrorMessage
+                StateHasChanged();
+            }
+        }
+    }
+
+    private void GoBack()
+    {
+        Navigation.NavigateTo("/products");
     }
 }

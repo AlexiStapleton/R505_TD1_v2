@@ -14,7 +14,7 @@ public abstract class CRUDManager<TEntity> : IDataRepository<TEntity> where TEnt
         _context = context;
         _dbSet = context.Set<TEntity>();
     }
-    public async Task<IEnumerable<TEntity>> GetAllAsync()
+    public virtual async Task<IEnumerable<TEntity>> GetAllAsync()
     {
         return await _dbSet.ToListAsync();
     }
