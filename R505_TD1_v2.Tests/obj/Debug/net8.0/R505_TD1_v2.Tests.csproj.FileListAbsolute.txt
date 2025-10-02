@@ -915,14 +915,14 @@ C:/Users/stapleta/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/obj/Debug/net8.0/r
 C:/Users/stapleta/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/AutoMapper.dll
 C:/Users/stapleta/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/AutoMapper.Extensions.Microsoft.DependencyInjection.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/.msCoverageSourceRootsMapping_R505_TD1_v2.Tests
-/Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/Microsoft.VisualStudio.TestPlatform.MSTest.TestAdapter.dll
-/Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/Microsoft.VisualStudio.TestPlatform.MSTestAdapter.PlatformServices.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/Microsoft.TestPlatform.AdapterUtilities.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/R505_TD1_v2.deps.json
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/R505_TD1_v2.runtimeconfig.json
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/appsettings.Development.json
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/appsettings.json
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/R505_TD1_v2
+/Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/Microsoft.VisualStudio.TestPlatform.MSTest.TestAdapter.dll
+/Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/Microsoft.VisualStudio.TestPlatform.MSTestAdapter.PlatformServices.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/R505_TD1_v2.Tests.deps.json
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/R505_TD1_v2.Tests.runtimeconfig.json
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/R505_TD1_v2.Tests.dll
@@ -931,6 +931,7 @@ C:/Users/stapleta/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/A
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/AutoMapper.Extensions.Microsoft.DependencyInjection.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/Azure.Core.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/Azure.Identity.dll
+/Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/Castle.Core.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/Humanizer.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/JetBrains.Annotations.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/Microsoft.ApplicationInsights.dll
@@ -955,6 +956,7 @@ C:/Users/stapleta/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/A
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/Microsoft.DotNet.Scaffolding.Shared.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Abstractions.dll
+/Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.InMemory.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Relational.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Relational.Design.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Sqlite.dll
@@ -1002,6 +1004,7 @@ C:/Users/stapleta/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/A
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/Microsoft.VisualStudio.Web.CodeGenerators.Mvc.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/Microsoft.Win32.SystemEvents.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/Mono.TextTemplating.dll
+/Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/Moq.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/Microsoft.VisualStudio.TestPlatform.TestFramework.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/Newtonsoft.Json.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/Npgsql.dll
@@ -1370,6 +1373,3 @@ C:/Users/stapleta/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/A
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/obj/Debug/net8.0/R505_TD1_v2.Tests.pdb
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/obj/Debug/net8.0/R505_TD1_v2.Tests.genruntimeconfig.cache
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/obj/Debug/net8.0/ref/R505_TD1_v2.Tests.dll
-/Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.InMemory.dll
-/Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/Castle.Core.dll
-/Users/alexisstapleton/RiderProjects/R505_TD1_v2/R505_TD1_v2.Tests/bin/Debug/net8.0/Moq.dll

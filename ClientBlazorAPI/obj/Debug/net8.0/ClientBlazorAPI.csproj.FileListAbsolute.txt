@@ -2102,6 +2102,10 @@ C:/Users/stapleta/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/web
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/Microsoft.AspNetCore.Components.WebAssembly.wasm
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/Microsoft.AspNetCore.Metadata.wasm
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/Microsoft.CSharp.wasm
+/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/Microsoft.EntityFrameworkCore.Abstractions.wasm
+/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/Microsoft.EntityFrameworkCore.wasm
+/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/Microsoft.Extensions.Caching.Abstractions.wasm
+/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/Microsoft.Extensions.Caching.Memory.wasm
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/Microsoft.Extensions.Configuration.Abstractions.wasm
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/Microsoft.Extensions.Configuration.Binder.wasm
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/Microsoft.Extensions.Configuration.FileExtensions.wasm
@@ -2345,6 +2349,7 @@ C:/Users/stapleta/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/web
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/System.ValueTuple.wasm.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/System.Xml.XmlDocument.wasm.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/System.Security.Cryptography.Csp.wasm.gz
+/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/Microsoft.EntityFrameworkCore.Abstractions.wasm.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/System.Runtime.Handles.wasm.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/System.Configuration.wasm.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/System.Reflection.Emit.Lightweight.wasm.gz
@@ -2418,6 +2423,7 @@ C:/Users/stapleta/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/web
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/Microsoft.AspNetCore.Components.WebAssembly.wasm.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/System.Net.NameResolution.wasm.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/System.IO.Pipelines.wasm.gz
+/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/Microsoft.Extensions.Caching.Abstractions.wasm.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/System.Diagnostics.TextWriterTraceListener.wasm.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/System.Text.Encodings.Web.wasm.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/dotnet.runtime.8.0.20.ngwkusnmms.js.gz
@@ -2438,6 +2444,7 @@ C:/Users/stapleta/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/web
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/Microsoft.Extensions.Configuration.Json.wasm.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/System.Formats.Asn1.wasm.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/System.ComponentModel.TypeConverter.wasm.gz
+/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/Microsoft.EntityFrameworkCore.wasm.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/Microsoft.JSInterop.wasm.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/System.Runtime.Extensions.wasm.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/System.Data.Common.wasm.gz
@@ -2463,6 +2470,7 @@ C:/Users/stapleta/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/web
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/Microsoft.Extensions.Primitives.wasm.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/System.Globalization.Calendars.wasm.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/System.ComponentModel.wasm.gz
+/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/Microsoft.Extensions.Caching.Memory.wasm.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/System.Net.Http.wasm.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/System.Threading.wasm.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/Microsoft.Extensions.FileSystemGlobbing.wasm.gz
@@ -2503,6 +2511,10 @@ C:/Users/stapleta/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/web
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/Microsoft.AspNetCore.Components.Web.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/Microsoft.AspNetCore.Components.WebAssembly.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/Microsoft.AspNetCore.Metadata.dll
+/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.dll
+/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Abstractions.dll
+/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/Microsoft.Extensions.Caching.Abstractions.dll
+/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/Microsoft.Extensions.Caching.Memory.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/Microsoft.Extensions.Configuration.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/Microsoft.Extensions.Configuration.Abstractions.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/Microsoft.Extensions.Configuration.Binder.dll
@@ -2519,6 +2531,7 @@ C:/Users/stapleta/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/web
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/Microsoft.Extensions.Primitives.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/Microsoft.JSInterop.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/Microsoft.JSInterop.WebAssembly.dll
+/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/System.Diagnostics.DiagnosticSource.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/System.IO.Pipelines.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/Microsoft.CSharp.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/Microsoft.VisualBasic.Core.dll
@@ -2546,7 +2559,6 @@ C:/Users/stapleta/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/web
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/System.Data.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/System.Diagnostics.Contracts.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/System.Diagnostics.Debug.dll
-/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/System.Diagnostics.DiagnosticSource.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/System.Diagnostics.FileVersionInfo.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/System.Diagnostics.Process.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/System.Diagnostics.StackTrace.dll
@@ -2712,6 +2724,10 @@ C:/Users/stapleta/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/web
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/webcil/Microsoft.AspNetCore.Components.Web.wasm
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/webcil/Microsoft.AspNetCore.Components.WebAssembly.wasm
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/webcil/Microsoft.AspNetCore.Metadata.wasm
+/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/webcil/Microsoft.EntityFrameworkCore.wasm
+/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/webcil/Microsoft.EntityFrameworkCore.Abstractions.wasm
+/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/webcil/Microsoft.Extensions.Caching.Abstractions.wasm
+/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/webcil/Microsoft.Extensions.Caching.Memory.wasm
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/webcil/Microsoft.Extensions.Configuration.wasm
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/webcil/Microsoft.Extensions.Configuration.Abstractions.wasm
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/webcil/Microsoft.Extensions.Configuration.Binder.wasm
@@ -2728,6 +2744,7 @@ C:/Users/stapleta/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/web
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/webcil/Microsoft.Extensions.Primitives.wasm
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/webcil/Microsoft.JSInterop.wasm
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/webcil/Microsoft.JSInterop.WebAssembly.wasm
+/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/webcil/System.Diagnostics.DiagnosticSource.wasm
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/webcil/System.IO.Pipelines.wasm
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/webcil/Microsoft.CSharp.wasm
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/webcil/Microsoft.VisualBasic.Core.wasm
@@ -2755,7 +2772,6 @@ C:/Users/stapleta/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/web
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/webcil/System.Data.wasm
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/webcil/System.Diagnostics.Contracts.wasm
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/webcil/System.Diagnostics.Debug.wasm
-/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/webcil/System.Diagnostics.DiagnosticSource.wasm
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/webcil/System.Diagnostics.FileVersionInfo.wasm
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/webcil/System.Diagnostics.Process.wasm
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/webcil/System.Diagnostics.StackTrace.wasm
@@ -2920,6 +2936,10 @@ C:/Users/stapleta/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/web
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/compressed/kion5imqt2.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/compressed/mu4vkiwt9i.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/compressed/b4xs8273pc.gz
+/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/compressed/qi5hpsuzxh.gz
+/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/compressed/abfwaim6cg.gz
+/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/compressed/ncywqdd1qq.gz
+/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/compressed/uj43hsm347.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/compressed/157r0ae674.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/compressed/1rerju7h04.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/compressed/041p58u38h.gz
@@ -2936,6 +2956,7 @@ C:/Users/stapleta/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/web
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/compressed/txs3e4orr5.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/compressed/qiev5o57bs.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/compressed/57sucy8aoc.gz
+/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/compressed/b2xo2bcpsu.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/compressed/navsi4v1vn.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/compressed/fgd4nt0u50.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/compressed/x37xw9yrdj.gz
@@ -2963,7 +2984,6 @@ C:/Users/stapleta/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/web
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/compressed/pd3zxc2mwh.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/compressed/8ecayex63j.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/compressed/zdt59d6vjm.gz
-/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/compressed/b2xo2bcpsu.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/compressed/esddxo9jj7.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/compressed/we0d7vffpw.gz
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/compressed/ok1x3so208.gz
@@ -3122,23 +3142,3 @@ C:/Users/stapleta/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/web
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/refint/ClientBlazorAPI.dll
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/ClientBlazorAPI.pdb
 /Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/ref/ClientBlazorAPI.dll
-/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/Microsoft.EntityFrameworkCore.Abstractions.wasm
-/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/Microsoft.EntityFrameworkCore.wasm
-/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/Microsoft.Extensions.Caching.Abstractions.wasm
-/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/Microsoft.Extensions.Caching.Memory.wasm
-/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/Microsoft.EntityFrameworkCore.Abstractions.wasm.gz
-/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/Microsoft.Extensions.Caching.Abstractions.wasm.gz
-/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/Microsoft.EntityFrameworkCore.wasm.gz
-/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/wwwroot/_framework/Microsoft.Extensions.Caching.Memory.wasm.gz
-/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.dll
-/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Abstractions.dll
-/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/Microsoft.Extensions.Caching.Abstractions.dll
-/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/bin/Debug/net8.0/Microsoft.Extensions.Caching.Memory.dll
-/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/webcil/Microsoft.EntityFrameworkCore.wasm
-/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/webcil/Microsoft.EntityFrameworkCore.Abstractions.wasm
-/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/webcil/Microsoft.Extensions.Caching.Abstractions.wasm
-/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/webcil/Microsoft.Extensions.Caching.Memory.wasm
-/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/compressed/qi5hpsuzxh.gz
-/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/compressed/abfwaim6cg.gz
-/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/compressed/ncywqdd1qq.gz
-/Users/alexisstapleton/RiderProjects/R505_TD1_v2/ClientBlazorAPI/obj/Debug/net8.0/compressed/uj43hsm347.gz

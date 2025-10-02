@@ -1,27 +1,30 @@
 @page "/typeproducts"
 @using ClientBlazorAPI.Models
 @using ClientBlazorAPI.ViewModels
-@inject TypeProductsViewModel viewModel
+@inject TypeProductsViewModel ViewModel
 <h3>TypeProductsPage</h3>
 
 <button type="button" class="btn btn-outline-primary" @onclick="ShowAddTypeProductModal">
     <i class="bi bi-plus"></i> Nouveau
 </button>
 
-@if (viewModel.TypeProducts == null)
+@if (ViewModel.TypeProducts == null)
 {
     <p><em>Chargement...</em></p>
 }
 else
 {
-    <ul>
-        @foreach (var typeProduct in viewModel.TypeProducts)
+    List<TypeProduct> typeProducts = ViewModel.TypeProducts;
+    <div class="list-group">
+        @foreach (var typeProduct in typeProducts)
         {
-            <a href="/typeproductdetail/@typeProduct.IdTypeProduct">
-                <li>@typeProduct.Name</li>
+            <a href="/branddetail/@typeProduct.IdTypeProduct" class="list-group-item list-group-item-action">
+                <div class="d-flex w-100 justify-content-between">
+                    <h5 class="mb-1">@typeProduct.Name</h5>
+                </div>
             </a>
         }
-    </ul>
+    </div>
 }
 <AddTypeProductModal 
     IsVisible="@showTypeProductModal" 
@@ -32,7 +35,7 @@ else
 
     protected override async Task OnInitializedAsync()
     {
-        await viewModel.LoadAllAsync();
+        await ViewModel.LoadAllAsync();
     }
 
     private void ShowAddTypeProductModal() => showTypeProductModal = true;
@@ -40,9 +43,8 @@ else
 
     private async Task OnTypeProductAdded()
     {
-        await viewModel.LoadAllAsync(); // ⬅️ AJOUTEZ CETTE LIGNE
+        await ViewModel.LoadAllAsync();
         HideTypeProductModal();
         StateHasChanged();
-        await viewModel.LoadAllAsync(); // ⬅️ AJOUTEZ CETTE LIGNE AUSSI
     }
 }
