@@ -7,6 +7,13 @@
 @inject ProductsViewModel ViewModel
 <h3>Détail du produit</h3>
 
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3>Produits</h3>
+    <button class="btn btn-primary" @onclick="NavigateToUpdate">
+        <i class="bi bi-plus-circle"></i> Mettre à jour
+    </button>
+</div>
+
 @if (!string.IsNullOrEmpty(ViewModel.ErrorMessage))
 {
     <div class="alert alert-danger">
@@ -75,6 +82,10 @@ else
                 StateHasChanged();
             }
         }
+    }
+    private void NavigateToUpdate()
+    {
+        Navigation.NavigateTo($"/UpdateProductPage/{Id}");
     }
 
     private void GoBack()
