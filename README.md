@@ -59,13 +59,43 @@
       Réutilisation, clareté et facilité d'e2volution.
 
 Les Dependances :
-  AutoMapper 12.0.1
-  Microsoft.AspNetCore.Components.WebAssembly.DevServer 8.0.20
-  Microsoft.EntityFrameworkCore 9.0.4
-  Microsoft.EntityFrameworkCore.Design 9.0.4
-  Microsoft.EntityFrameworkCore.Tools 9.0.4
-  Microsoft.NET.Test.Sdk 17.14.1
-  Microsoft.VisualStudio.Web.CodeGeneration.Design 
+   > AutoMapper                                               12.0.1        
+   > AutoMapper.Extensions.Microsoft.DependencyInjection      12.0.1     
+   > Microsoft.EntityFrameworkCore                            9.0.4       
+   > Microsoft.EntityFrameworkCore.Design                     9.0.4        
+   > Microsoft.EntityFrameworkCore.Sqlite                     8.0.20      
+   > Microsoft.EntityFrameworkCore.SqlServer                  8.0.20     
+   > Microsoft.EntityFrameworkCore.Tools                      9.0.4        
+   > Microsoft.VisualStudio.Web.CodeGeneration.Design         8.0.7      
+   > Npgsql.EntityFrameworkCore.PostgreSQL                    9.0.4        
+   > Npgsql.EntityFrameworkCore.PostgreSQL.Design             1.1.0      
+   > Swashbuckle.AspNetCore                                   6.6.2       
 
-      
+Project 'R505_TD1_v2.Tests' has the following package references
+   [net8.0]: 
+   Top-level Package                                          Requested                                                                                           
+   > AutoMapper                                               12.0.1      
+   > AutoMapper.Extensions.Microsoft.DependencyInjection      12.0.1      
+   > JetBrains.Annotations                                    2025.2.2   
+   > Microsoft.EntityFrameworkCore.InMemory                   9.0.9       
+   > Microsoft.NET.Test.Sdk                                   17.14.1   
+   > Microsoft.Playwright.NUnit                               1.55.0      
+   > Moq                                                      4.20.72     
+   > MSTest.TestAdapter                                       3.10.4    
+   > MSTest.TestFramework                                     3.10.4  
+   > Npgsql.EntityFrameworkCore.PostgreSQL                    9.0.4      
+   > NUnit                                                    4.4.0        
+
+Project 'ClientBlazorAPI' has the following package references
+   [net8.0]: 
+   Top-level Package                                               Requested                                                                                       
+   > AutoMapper.Extensions.Microsoft.DependencyInjection           12.0.1      
+   > Microsoft.AspNetCore.Components.WebAssembly                   8.0.20       
+   > Microsoft.AspNetCore.Components.WebAssembly.DevServer         8.0.20    
+   > Microsoft.EntityFrameworkCore                                 9.0.4         
+   > Microsoft.NET.ILLink.Tasks                              (A)   [8.0.20, )   
+   > Microsoft.NET.Sdk.WebAssembly.Pack                      (A)   [8.0.20, )  
+   > Npgsql.EntityFrameworkCore.PostgreSQL                         9.0.4      
+
+
   
