@@ -2,7 +2,7 @@
 @using ClientBlazorAPI.Models
 @using ClientBlazorAPI.ViewModels
 @inject TypeProductsViewModel ViewModel
-<h3>TypeProductsPage</h3>
+<h3>Les Types</h3>
 
 <button type="button" class="btn btn-outline-primary" @onclick="ShowAddTypeProductModal">
     <i class="bi bi-plus"></i> Nouveau
@@ -18,7 +18,7 @@ else
     <div class="list-group">
         @foreach (var typeProduct in typeProducts)
         {
-            <a href="/branddetail/@typeProduct.IdTypeProduct" class="list-group-item list-group-item-action">
+            <a href="/typeproductdetail/@typeProduct.IdTypeProduct" class="list-group-item list-group-item-action">
                 <div class="d-flex w-100 justify-content-between">
                     <h5 class="mb-1">@typeProduct.Name</h5>
                 </div>

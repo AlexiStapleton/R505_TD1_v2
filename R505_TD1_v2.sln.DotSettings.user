@@ -18,6 +18,10 @@
     &lt;TestId&gt;NUnit3x::EE129262-46DF-4C4B-A9CC-0479442BA727::net8.0::R505_TD1_v2.Tests.BlazorTests.ProductsPageTest.ClickingProduct_NavigatesToProductDetail&lt;/TestId&gt;
     &lt;TestId&gt;NUnit3x::EE129262-46DF-4C4B-A9CC-0479442BA727::net8.0::R505_TD1_v2.Tests.BlazorTests.HomePageTest.Clicking_Brands_NavigatesToBrands&lt;/TestId&gt;
     &lt;TestId&gt;NUnit3x::EE129262-46DF-4C4B-A9CC-0479442BA727::net8.0::R505_TD1_v2.Tests.BlazorTests.HomePageTest&lt;/TestId&gt;
+    &lt;TestId&gt;NUnit3x::EE129262-46DF-4C4B-A9CC-0479442BA727::net8.0::R505_TD1_v2.Tests.BlazorTests.BrandsPageTest.BrandsPage_Should_Load&lt;/TestId&gt;
+    &lt;TestId&gt;NUnit3x::EE129262-46DF-4C4B-A9CC-0479442BA727::net8.0::R505_TD1_v2.Tests.BlazorTests.BrandsPageTest.ClickingProduct_NavigatesToProductDetail&lt;/TestId&gt;
+    &lt;TestId&gt;NUnit3x::EE129262-46DF-4C4B-A9CC-0479442BA727::net8.0::R505_TD1_v2.Tests.BlazorTests.BrandsPageTest.ClickingBrand_NavigatesToBrandDetail&lt;/TestId&gt;
+    &lt;TestId&gt;NUnit3x::EE129262-46DF-4C4B-A9CC-0479442BA727::net8.0::R505_TD1_v2.Tests.BlazorTests.TypeProductsPageTest&lt;/TestId&gt;
   &lt;/TestAncestor&gt;
 &lt;/SessionState&gt;</s:String>
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=8d100801_002D5e4f_002D4938_002D9d6d_002Db461e6bf2ec5/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from Solution" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;

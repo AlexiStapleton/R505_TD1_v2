@@ -48,19 +48,21 @@ else
 
 @code {
     [Parameter] public int Id { get; set; }
+
     protected override async Task OnInitializedAsync()
     {
         await ViewModel.GetByIdAsync(Id);
     }
+
     private async Task HandleDeleteAsync(int typeProductId)
     {
-        bool confirmed = await JSRuntime.InvokeAsync<bool>("confirm", 
+        bool confirmed = await JSRuntime.InvokeAsync<bool>("confirm",
             $"Voulez-vous vraiment supprimer le produit '{ViewModel.TypeProductGet?.Name}' ?");
-        
+
         if (confirmed)
         {
             bool success = await ViewModel.DeleteAsync(typeProductId);
-            
+
             if (success)
             {
                 // Rediriger vers la liste des produits après suppression
@@ -73,4 +75,5 @@ else
             }
         }
     }
+
 }
