@@ -15,7 +15,9 @@
           "MSTest.TestFramework": "3.10.4",
           "Microsoft.EntityFrameworkCore.InMemory": "9.0.9",
           "Microsoft.NET.Test.Sdk": "17.14.1",
+          "Microsoft.Playwright.NUnit": "1.55.0",
           "Moq": "4.20.72",
+          "NUnit": "4.4.0",
           "R505_TD1_v2": "1.0.0",
           "Microsoft.VisualStudio.TestPlatform.TestFramework.Extensions": "14.0.0.0"
         },
@@ -1541,6 +1543,46 @@
           }
         }
       },
+      "Microsoft.Playwright/1.55.0": {
+        "dependencies": {
+          "Microsoft.Bcl.AsyncInterfaces": "7.0.0",
+          "System.ComponentModel.Annotations": "5.0.0",
+          "System.Text.Json": "7.0.3"
+        },
+        "runtime": {
+          "lib/netstandard2.0/Microsoft.Playwright.dll": {
+            "assemblyVersion": "1.55.0.0",
+            "fileVersion": "1.55.0.0"
+          }
+        }
+      },
+      "Microsoft.Playwright.NUnit/1.55.0": {
+        "dependencies": {
+          "Microsoft.NET.Test.Sdk": "17.14.1",
+          "Microsoft.Playwright": "1.55.0",
+          "Microsoft.Playwright.TestAdapter": "1.55.0",
+          "NUnit": "4.4.0",
+          "NUnit3TestAdapter": "4.0.0"
+        },
+        "runtime": {
+          "lib/netcoreapp3.1/Microsoft.Playwright.NUnit.dll": {
+            "assemblyVersion": "1.55.0.0",
+            "fileVersion": "1.55.0.0"
+          }
+        }
+      },
+      "Microsoft.Playwright.TestAdapter/1.55.0": {
+        "dependencies": {
+          "Microsoft.Playwright": "1.55.0",
+          "Microsoft.TestPlatform.ObjectModel": "17.14.1"
+        },
+        "runtime": {
+          "lib/netstandard2.0/Microsoft.Playwright.TestAdapter.dll": {
+            "assemblyVersion": "1.55.0.0",
+            "fileVersion": "1.55.0.0"
+          }
+        }
+      },
       "Microsoft.SqlServer.Server/1.0.0": {
         "runtime": {
           "lib/netstandard2.0/Microsoft.SqlServer.Server.dll": {
@@ -2455,6 +2497,19 @@
           }
         }
       },
+      "NUnit/4.4.0": {
+        "runtime": {
+          "lib/net8.0/nunit.framework.dll": {
+            "assemblyVersion": "4.4.0.0",
+            "fileVersion": "4.4.0.0"
+          },
+          "lib/net8.0/nunit.framework.legacy.dll": {
+            "assemblyVersion": "4.4.0.0",
+            "fileVersion": "4.4.0.0"
+          }
+        }
+      },
+      "NUnit3TestAdapter/4.0.0": {},
       "runtime.debian.8-x64.runtime.native.System.Security.Cryptography.OpenSsl/4.3.0": {},
       "runtime.fedora.23-x64.runtime.native.System.Security.Cryptography.OpenSsl/4.3.0": {},
       "runtime.fedora.24-x64.runtime.native.System.Security.Cryptography.OpenSsl/4.3.0": {},
@@ -2735,6 +2790,7 @@
         }
       },
       "System.Collections.Immutable/8.0.0": {},
+      "System.ComponentModel.Annotations/5.0.0": {},
       "System.Composition/7.0.0": {
         "dependencies": {
           "System.Composition.AttributedModel": "7.0.0",
@@ -4287,6 +4343,27 @@
       "path": "microsoft.openapi/1.6.14",
       "hashPath": "microsoft.openapi.1.6.14.nupkg.sha512"
     },
+    "Microsoft.Playwright/1.55.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-iPVHeRI5EZB1gK43MC/qnINvGUV3pYh/PJn5wNmeaiZ4ARlFAfK3azf46c7/kx/lmVaknZ5rSNT1F8SZgSaWSQ==",
+      "path": "microsoft.playwright/1.55.0",
+      "hashPath": "microsoft.playwright.1.55.0.nupkg.sha512"
+    },
+    "Microsoft.Playwright.NUnit/1.55.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-aZuo6ZkzzyNJI1IGTFsPcRDm5gE9D17jyB21gpJ2AbSmkmRKzsK7QoBHF2zVsY2VgUYlzcIuhvLOlWMoFq9L0A==",
+      "path": "microsoft.playwright.nunit/1.55.0",
+      "hashPath": "microsoft.playwright.nunit.1.55.0.nupkg.sha512"
+    },
+    "Microsoft.Playwright.TestAdapter/1.55.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-iXK0fvP95i+M3JMj8aDK2sZ2z7bK8CG8L9V1utlkRgE82dDqtoiWUPJUk4n4cWyTUw7iTWy7GXqXPUQmIEYd9Q==",
+      "path": "microsoft.playwright.testadapter/1.55.0",
+      "hashPath": "microsoft.playwright.testadapter.1.55.0.nupkg.sha512"
+    },
     "Microsoft.SqlServer.Server/1.0.0": {
       "type": "package",
       "serviceable": true,
@@ -4546,6 +4623,20 @@
       "path": "nuget.versioning/6.11.0",
       "hashPath": "nuget.versioning.6.11.0.nupkg.sha512"
     },
+    "NUnit/4.4.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-7IWJcT9xWNhG9dEGdgAWdH6maCE0eVbeVnizvXACKbAyxbjoJ9+WaEb8qsCTJi3hsb18AJBtoqvWa3G7YYUQfw==",
+      "path": "nunit/4.4.0",
+      "hashPath": "nunit.4.4.0.nupkg.sha512"
+    },
+    "NUnit3TestAdapter/4.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-5gCkytgQWL93M5s9Rnl4CfSUhn95VsuMVLYjmZe8K7dNRF7kzrBMPsBTyLNCga5qLW7RM/o591J+HVrV1QMaVQ==",
+      "path": "nunit3testadapter/4.0.0",
+      "hashPath": "nunit3testadapter.4.0.0.nupkg.sha512"
+    },
     "runtime.debian.8-x64.runtime.native.System.Security.Cryptography.OpenSsl/4.3.0": {
       "type": "package",
       "serviceable": true,
@@ -4762,6 +4853,13 @@
       "sha512": "sha512-AurL6Y5BA1WotzlEvVaIDpqzpIPvYnnldxru8oXJU2yFxFUy3+pNXjXd1ymO+RA0rq0+590Q8gaz2l3Sr7fmqg==",
       "path": "system.collections.immutable/8.0.0",
       "hashPath": "system.collections.immutable.8.0.0.nupkg.sha512"
+    },
+    "System.ComponentModel.Annotations/5.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-dMkqfy2el8A8/I76n2Hi1oBFEbG1SfxD2l5nhwXV3XjlnOmwxJlQbYpJH4W51odnU9sARCSAgv7S3CyAFMkpYg==",
+      "path": "system.componentmodel.annotations/5.0.0",
+      "hashPath": "system.componentmodel.annotations.5.0.0.nupkg.sha512"
     },
     "System.Composition/7.0.0": {
       "type": "package",
