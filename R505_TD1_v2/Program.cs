@@ -8,7 +8,7 @@ using R505_TD1_v2.Models.Repository;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<ProductsdbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("ProduitDb")));
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DatabaseConnexion")));
 
 // Add services to the container.
 builder.Services.AddCors(options =>

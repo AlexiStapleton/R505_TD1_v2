@@ -15,11 +15,11 @@ public class Product : IHasName
     public string Name { get; set; } = null!;
     
     [Column("description_product")]
-    public string DescriptionProduct { get; set; } = null!;
+    public string? DescriptionProduct { get; set; }
 
-    [Column("name_photo")] public string NamePhoto { get; set; } = null!;
+    [Column("name_photo")] public string? NamePhoto { get; set; }
     
-    [Column("uri_photo")] public string UriPhoto { get; set; } = null!;
+    [Column("uri_photo")] public string? UriPhoto { get; set; }
     
     [Column("id_type_product")]
     public int? IdTypeProduct { get; set; }

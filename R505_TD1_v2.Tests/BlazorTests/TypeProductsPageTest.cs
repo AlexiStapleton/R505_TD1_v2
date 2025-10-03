@@ -13,7 +13,7 @@ public class TypeProductsPageTest : PageTest
     private const string _url = "http://localhost:5293/typeproducts";
     
     [Test]
-    public async Task BrandsPage_Should_Load()
+    public async Task TypeProductPage_Should_Load()
     {
         await Page.GotoAsync(_url);
         
@@ -25,7 +25,7 @@ public class TypeProductsPageTest : PageTest
     }
     
     [Test]
-    public async Task ClickingBrand_NavigatesToBrandDetail()
+    public async Task ClickingTypeProduct_NavigatesToTypeProductDetail()
     {
         await Page.GotoAsync(_url);
 

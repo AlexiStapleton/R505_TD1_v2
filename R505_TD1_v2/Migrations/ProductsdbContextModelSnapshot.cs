@@ -16,6 +16,7 @@ namespace R505_TD1_v2.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
+                .HasDefaultSchema("alexis_qualite_dev")
                 .HasAnnotation("ProductVersion", "9.0.4")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
@@ -37,7 +38,7 @@ namespace R505_TD1_v2.Migrations
 
                     b.HasKey("IdBrand");
 
-                    b.ToTable("brands");
+                    b.ToTable("brands", "alexis_qualite_dev");
                 });
 
             modelBuilder.Entity("R505_TD1_v2.Models.Product", b =>
@@ -95,7 +96,7 @@ namespace R505_TD1_v2.Migrations
 
                     b.HasIndex("IdTypeProduct");
 
-                    b.ToTable("products");
+                    b.ToTable("products", "alexis_qualite_dev");
                 });
 
             modelBuilder.Entity("R505_TD1_v2.Models.TypeProduct", b =>
@@ -114,7 +115,7 @@ namespace R505_TD1_v2.Migrations
 
                     b.HasKey("IdTypeProduct");
 
-                    b.ToTable("type_product");
+                    b.ToTable("type_product", "alexis_qualite_dev");
                 });
 
             modelBuilder.Entity("R505_TD1_v2.Models.Product", b =>

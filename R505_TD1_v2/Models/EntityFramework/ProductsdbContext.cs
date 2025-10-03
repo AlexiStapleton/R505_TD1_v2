@@ -22,6 +22,7 @@ public partial class ProductsdbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.HasDefaultSchema("alexis_qualite_dev");
         modelBuilder.Entity<Product>(e =>
         {
             e.HasKey(p => p.IdProduct);
