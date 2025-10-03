@@ -58,5 +58,14 @@
       Même logique que pour les managers, cela facorise le code.
       Réutilisation, clareté et facilité d'e2volution.
 
+Les Dependances :
+  AutoMapper 12.0.1
+  Microsoft.AspNetCore.Components.WebAssembly.DevServer 8.0.20
+  Microsoft.EntityFrameworkCore 9.0.4
+  Microsoft.EntityFrameworkCore.Design 9.0.4
+  Microsoft.EntityFrameworkCore.Tools 9.0.4
+  Microsoft.NET.Test.Sdk 17.14.1
+  Microsoft.VisualStudio.Web.CodeGeneration.Design 
+
       
   
